@@ -1207,6 +1207,204 @@ paths, G08 no test-weakening, G10 ratchets ok with domain_loc 4230 under
 the 4250 ceiling, G13 vendored skills ok). Not runtime-validated (no device
 exercise; changes are logging-surfacing and DB-lookup behavior).
 
+## Queue-drain batch 2 2026-11-19 — five swallowed-error fixes + three coverage rows (#829)
+
+Second rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #828's merge
+(`f98c59063`):
+
+1. **#678** `fix(sound)`: sound effect plugin failures surface with
+   diagnostics; adds `sound_service_test.dart`.
+2. **#680** `fix(widgets)`: `showSnackBar` error path logs swallowed
+   exceptions (`feedback.dart`, includes the source branch's format/import
+   cleanups).
+3. **#704** `fix(explorer)`: opening explorer fallback errors are logged.
+4. **#721** `fix(db)`: openings database directory-creation failure logged.
+5. **#770** `fix(review)`: move feedback failures surface at three
+   `catch (_) {}` sites in the review controller.
+6. **#635** `test(engine)`: `engine_spec_test.dart`.
+7. **#637** `test(domain)`: `chapter_test.dart`.
+8. **#642** `test(analysis)`: `analysis_preferences_test.dart`.
+
+Evidence: all eight source PRs CI-green at cherry-pick time; each verified
+not superseded on `f98c59063` (swallow sites still present on main, new
+test files absent); per-file `git diff` hunk inspection confirmed
+functional-only changes (no reformat smuggle from old bases);
+`dart format` clean on all nine touched files (checked before the local
+crash below). Tests and analyze were **not** run locally — the batch-1
+method exceeded TEST_STRATEGY §2's local budget (one affected file, then
+stop) and froze the developer machine; see `docs/agent-history.md`.
+Verification of record is CI on the PR tip (full suite + gates). Not
+runtime-validated (logging-surfacing changes only).
+
+## Queue-drain batch 3 2026-11-19 — eight additive coverage rows (#833)
+
+Third rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #829's merge
+(`4a07d5ab7`). All eight are test-file-only rows — the diff is 8 files,
+742 insertions, 0 deletions, zero `lib/` changes:
+
+1. **#644** `test(domain)`: `review_prompt_test.dart` (ReviewPrompt,
+   AutoPlayedMove).
+2. **#645** `test(account)`: `account_pref_types_test.dart`.
+3. **#649** `test(game)`: `player_test.dart` (Player, PlayerAnalysis).
+4. **#650** `test(model)`: `speed_test.dart` (Speed enum).
+5. **#651** `test(analysis)`: `analysis_player_test.dart`.
+6. **#655** `test(user)`: `countries_test.dart`.
+7. **#656** `test(domain)`: extends `repertoire_node_test.dart` additively
+   (+24) with castling-notation `childForMove` and `childMoves` cases,
+   preserving the coverage main already had.
+8. **#660** `test(auth)`: `bearer_test.dart` (bearer token signing).
+
+Evidence: all eight source PRs CI-green at cherry-pick time; each verified
+not superseded on `4a07d5ab7` (seven target files absent from main; #656's
+target exists and its pick applied additively with 0 deletions); per-file
+`git diff` inspection confirmed test-only additive changes. No local
+Flutter ran (CI-only per the 2026-11-19 machine-freeze rule in
+`docs/agent-history.md`); verification of record is CI on the PR tip
+(full suite + gates). Not runtime-validated (test-only batch; no product
+code changed).
+
+## Queue-drain batch 4 2026-11-19 — eight additive coverage rows (#834)
+
+Fourth rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #833's merge
+(`71c626327`). Test-file-only batch: 8 files, 568 insertions, 0 deletions,
+zero `lib/` changes:
+
+1. **#657** `test(model)`: pins `studyChapterFeaturesFromJson` defaults
+   (+22 additive to the existing `study_test.dart`; mutation audit of
+   study.dart).
+2. **#661** `test(widgets)`: pins the platform context-menu trailing-icon
+   survivor (+1 additive).
+3. **#663** `test(domain)`: `study_test.dart` (Study domain model).
+4. **#665** `test(persistence)`: `srs_schema_test.dart`.
+5. **#666** `test(user)`: `profile_test.dart` (Profile, SocialLink).
+6. **#668** `test(settings)`: `general_preferences_test.dart`.
+7. **#669** `test(analysis)`: `analysis_summary_test.dart` (header
+   parsing).
+8. **#672** `test(game)`: `game_filter_test.dart` (GameFilterState).
+
+Evidence: all eight source PRs CI-green at cherry-pick time; targets
+verified not superseded on `71c626327` (six files absent, #657/#661
+additive with 0 deletions); `git diff` inspection confirmed test-only
+additive changes, no reformat smuggle. No local Flutter (CI-only rule);
+verification of record is CI on the PR tip (full suite + gates). Not
+runtime-validated (test-only batch).
+
+## Queue-drain batch 5 2026-11-19 — eight additive coverage rows (#835)
+
+Fifth rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #834's merge.
+Test-file-only batch: 8 files, 516 insertions, 0 deletions, zero `lib/`
+changes:
+
+1. **#673** `test(engine)`: `engine_diagnostics_test.dart`.
+2. **#674** `test(engine)`: `engine_slot_test.dart`.
+3. **#676** `test(domain)`: `clock_test.dart`.
+4. **#677** `test(styles)`: `styles_test.dart` (Styles,
+   LichessCustomColors).
+5. **#681** `test(domain)`: `review_options_test.dart`.
+6. **#683** `test(game)`: `game_board_params_test.dart`.
+7. **#684** `test(domain)`: `review_step_result_test.dart`.
+8. **#685** `test(widgets)`: rich_link_text survivor pins (+13 additive).
+
+Evidence: all eight source PRs CI-green at cherry-pick time; targets
+verified not superseded (seven files absent, #685 additive with 0
+deletions); `git diff` inspection confirmed test-only additive changes.
+No local Flutter (CI-only rule); verification of record is CI on the PR
+tip (full suite + gates). Not runtime-validated (test-only batch).
+
+## Queue-drain batch 6 2026-11-19 — eight additive coverage rows (#836)
+
+Sixth rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #835's merge.
+Test-file-only batch: 8 files, 498 insertions, 0 deletions, zero `lib/`
+changes:
+
+1. **#687** `test(styles)`: `lichess_colors_test.dart`.
+2. **#692** `test(design)`: `srs_move_arrow_test.dart`.
+3. **#694** `test(styles)`: `lichess_icons_test.dart`.
+4. **#697** `test(game)`: `exported_game_test.dart` (LightExportedGame).
+5. **#699** `test(persistence)`: `node_index_test.dart`.
+6. **#700** `test(domain)`: `ids_test.dart`.
+7. **#701** `test(view)`: create_study_chapter_bottom_sheet survivor pins
+   (+55 additive).
+8. **#702** `test(domain)`: `review_result_test.dart`.
+
+Evidence: all eight source PRs CI-green at cherry-pick time; targets
+verified not superseded (seven files absent, #701 additive with 0
+deletions); `git diff` inspection confirmed test-only additive changes.
+No local Flutter (CI-only rule); verification of record is CI on the PR
+tip (full suite + gates). Not runtime-validated (test-only batch).
+
+## Queue-drain batch 7 2026-11-19 — eight additive coverage rows (#839)
+
+Seventh rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #836's merge.
+Test-file-only batch: 8 files, 512 insertions, 0 deletions, zero `lib/`
+changes:
+
+1. **#703** `test(design)`: `folio_board_schemes_test.dart`.
+2. **#705** `test(widgets)`: `variations_bar_test.dart`.
+3. **#708** `test(user)`: `game_history_preferences_test.dart`.
+4. **#714** `test(design)`: `piece_set_test.dart`.
+5. **#716** `test(design)`: `srs_board_color_scheme_test.dart`.
+6. **#718** `test(study)`: study_preferences survivor pins (+38 additive).
+7. **#719** `test(widgets)`: `platform_alert_dialog_test.dart`
+   (PlatformDialogAction).
+8. **#723** `test(design)`: `tokens_test.dart` (Srs design tokens).
+
+Evidence: all eight source PRs CI-green at cherry-pick time; targets
+verified not superseded (seven files absent, #718 additive with 0
+deletions); `git diff` inspection confirmed test-only additive changes.
+No local Flutter (CI-only rule); verification of record is CI on the PR
+tip (full suite + gates). Not runtime-validated (test-only batch).
+
+## Queue-drain batch 8 2026-11-19 — eight additive coverage rows (#840)
+
+Eighth rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #839's merge.
+Test-file-only batch: 8 files, 787 insertions, 0 deletions, zero `lib/`
+changes:
+
+1. **#725** `test(utils)`: `lichess_assets_test.dart`.
+2. **#726** `test(model)`: `study_filter_test.dart`.
+3. **#729** `test(utils)`: `screen_test.dart`.
+4. **#731** `test(updater)`: `app_update_test.dart`.
+5. **#732** `test(explorer)`: `opening_explorer_test.dart`.
+6. **#734** `test(design)`: `hatch_test.dart` (HatchPainter).
+7. **#736** `test(utils)`: `navigation_test.dart`.
+8. **#737** `test(utils)`: `http_network_image_test.dart`.
+
+Evidence: all eight source PRs CI-green at cherry-pick time; all eight
+target files verified absent from main (no supersession); `git diff`
+inspection confirmed test-only additive changes. No local Flutter
+(CI-only rule); verification of record is CI on the PR tip (full suite +
+gates). Not runtime-validated (test-only batch).
+
+## Queue-drain batch 9 2026-11-19 — eight additive coverage rows (#841)
+
+Ninth rollup per the HANDOFF.md (#826) drain plan, one atomic commit per
+source PR, cherry-picked from CI-green source branches onto #840's merge.
+Test-file-only batch: 8 files, 362 insertions, 0 deletions, zero `lib/`
+changes:
+
+1. **#738** `test(auth)`: email_login_screen survivor pins (+22 additive).
+2. **#739** `test(utils)`: `chessboard_test.dart` (atomic explosion).
+3. **#743** `test(widgets)`: `rating_test.dart` (RatingWidget).
+4. **#748** `test(domain)`: `review_mode_test.dart`.
+5. **#750** `test(domain)`: `transpose_scope_test.dart`.
+6. **#751** `test(domain)`: `review_order_test.dart`.
+7. **#817** `test(model)`: `position_test.dart` (board editor Position).
+8. **#818** `test(user)`: `search_history_test.dart` (state machine).
+
+Evidence: all eight source PRs CI-green at cherry-pick time; targets
+verified not superseded (seven files absent, #738 additive with 0
+deletions); `git diff` inspection confirmed test-only additive changes.
+No local Flutter (CI-only rule); verification of record is CI on the PR
+tip (full suite + gates). Not runtime-validated (test-only batch).
+
 ## Recording rule
 
 Every completed task records what shipped, dated verification evidence and any
