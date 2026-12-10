@@ -5,6 +5,9 @@ import 'package:chess_srs/src/model/analysis/analysis_controller.dart';
 import 'package:chess_srs/src/model/common/chess.dart';
 import 'package:chess_srs/src/model/common/id.dart';
 import 'package:dartchess/dartchess.dart' show Position, Rule, Setup, Side, kInitialFEN;
+import 'package:logging/logging.dart';
+
+final Logger _logger = Logger('AnalysisOptions');
 
 /// A minimal PGN carrying a single FEN, so the analysis screen opens on a known position.
 ///
@@ -96,23 +99,34 @@ AnalysisOptions analysisOptionsForReviewPosition({
   Position? posAfterHistory;
 
   if (moveHistory.isNotEmpty) {
-    try {
-      var pos = Position.setupPosition(Rule.chess, Setup.parseFen(rootFenCandidate));
-      var ok = true;
-      for (final san in moveHistory) {
-        final move = pos.parseSan(san);
-        if (move == null) {
-          ok = false;
+    for (final candidate in [rootFenCandidate, if (rootFenCandidate != kInitialFEN) kInitialFEN]) {
+      try {
+        var pos = Position.setupPosition(Rule.chess, Setup.parseFen(candidate));
+        var ok = true;
+        for (final san in moveHistory) {
+          final move = pos.parseSan(san);
+          if (move == null) {
+            ok = false;
+            break;
+          }
+          pos = pos.playUnchecked(move);
+        }
+        if (ok) {
+          effectiveRootFen = candidate;
+          validHistory = moveHistory;
+          posAfterHistory = pos;
           break;
         }
-        pos = pos.playUnchecked(move);
+      } catch (e, st) {
+        // An unparseable starting position must surface the failure; swallowing it
+        // silently would discard the reviewed move history without a trace.
+        _logger.warning(
+          'Unable to apply review move history from starting position "$candidate"',
+          e,
+          st,
+        );
       }
-      if (ok) {
-        effectiveRootFen = rootFenCandidate;
-        validHistory = moveHistory;
-        posAfterHistory = pos;
-      }
-    } catch (_) {}
+    }
   }
 
   if (posAfterHistory == null) {
