@@ -15,12 +15,13 @@ void main() {
       expect(StockfishLevel.level12.searchTime, const Duration(seconds: 2));
     });
 
-    test('default and lookup', () {
+    test('default level and level-number identity', () {
       expect(StockfishLevel.defaultLevel, StockfishLevel.level4);
-      expect(StockfishLevel.fromLevel(1), StockfishLevel.level1);
-      expect(StockfishLevel.fromLevel(12), StockfishLevel.level12);
-      expect(StockfishLevel.fromLevel(0), isNull);
-      expect(StockfishLevel.fromLevel(13), isNull);
+      // Levels are 1-12 in declaration order; the by-name lookup they replaced lives in
+      // OpponentSpec.fromJson and is covered by its unknown-level fallback tests.
+      for (final (index, level) in StockfishLevel.values.indexed) {
+        expect(level.level, index + 1);
+      }
     });
   });
 
