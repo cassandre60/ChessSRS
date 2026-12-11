@@ -48,7 +48,7 @@ The node-index skip for `transposeScope: off` already landed (`e95eae93b`).
 
 **Finding 1-A: Three separate `srs_chapter` queries for metadata**
 
-[review_service.dart#L981-L983](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L981-L983) in `loadSessionAndSummary()`:
+[review_service.dart#L981-L983](../../lib/src/review/review_service.dart#L981-L983) in `loadSessionAndSummary()`:
 
 ```dart
 final chapterOpenings = await repository.getChapterOpenings();        // SELECT id, opening FROM srs_chapter
@@ -81,13 +81,13 @@ Future<({Map<String, String?> openings, Map<String, Side> orientations, Map<Stri
 
 **Finding 1-B: `getDueSummary()` standalone path duplicates these three queries**
 
-[review_service.dart#L1099-L1101](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L1099-L1101) — same three queries again, not shared with `loadSessionAndSummary`.
+[review_service.dart#L1099-L1101](../../lib/src/review/review_service.dart#L1099-L1101) — same three queries again, not shared with `loadSessionAndSummary`.
 
 - **Priority**: 🟢 Quick win (same fix as 1-A)
 
 **Finding 1-C: `loadSessionAndSummary` wide-scope double-reads decisions**
 
-For wide scopes, [review_service.dart#L1027-L1033](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L1027-L1033):
+For wide scopes, [review_service.dart#L1027-L1033](../../lib/src/review/review_service.dart#L1027-L1033):
 
 ```dart
 final allDecisions = wideScope ? await repository.getAllDecisions() : null;
@@ -121,7 +121,7 @@ INV-050 requires legality + lookup + grading + persistence in <16 ms. The oracle
 
 ### Trace: `ReviewService.submitMove()`
 
-[review_service.dart#L843-L896](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L843-L896):
+[review_service.dart#L843-L896](../../lib/src/review/review_service.dart#L843-L896):
 
 1. `session.submitMove()` — in-memory: position lookup, grading, state update. **Pure computation, expected <1 ms.**
 2. `PositionKnowledgeState.fromReviewState()` + `.copyWith()` — object construction. **<0.1 ms.**
@@ -134,12 +134,12 @@ INV-050 requires legality + lookup + grading + persistence in <16 ms. The oracle
 
 **Finding 2-A: `exposureThrottle` getter copies the entire map on every move**
 
-[review_session.dart#L664](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/domain/review/review_session.dart#L664):
+[review_session.dart#L664](../../lib/src/domain/review/review_session.dart#L664):
 ```dart
 Map<String, DateTime> get exposureThrottle => _coordinator.snapshotExposureThrottle();
 ```
 
-[graph_aware_review_coordinator.dart#L146](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/domain/graph_aware_review_coordinator.dart#L146):
+[graph_aware_review_coordinator.dart#L146](../../lib/src/domain/graph_aware_review_coordinator.dart#L146):
 ```dart
 Map<String, DateTime> snapshotExposureThrottle() => Map<String, DateTime>.of(_lastExposedAt);
 ```
@@ -156,7 +156,7 @@ DateTime? getExposureTimeFor(String canonicalId) => _lastExposedAt[canonicalId];
 
 **Finding 2-B: Per-occurrence mirror write in `saveAnswerBatch`**
 
-[sqlite_study_repository.dart#L986-L1006](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L986-L1006):
+[sqlite_study_repository.dart#L986-L1006](../../lib/src/persistence/sqlite_study_repository.dart#L986-L1006):
 
 The `INSERT OR REPLACE INTO srs_review_state ... SELECT id FROM srs_decision WHERE canonicalStateId = ?` runs a subquery per knowledge state. For a typical position with 1–3 transpositions this is fast, but a highly-transposed position (e.g., a common opening tabia with 10+ occurrences) would generate 10+ INSERT statements in one batch.
 
@@ -167,7 +167,7 @@ The mirror write is **deliberate** (documented rationale at line 953–965). The
 
 **Finding 2-C: Review event JSON encoding on the move path**
 
-[sqlite_study_repository.dart#L1530-L1531](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L1530-L1531):
+[sqlite_study_repository.dart#L1530-L1531](../../lib/src/persistence/sqlite_study_repository.dart#L1530-L1531):
 
 ```dart
 'oldStateJson': jsonEncode(reviewStateToJson(event.oldState)),
@@ -185,7 +185,7 @@ Two `jsonEncode` calls on the move-critical path. Each encodes a ReviewState wit
 
 ### Index coverage
 
-[srs_schema.dart](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/srs_schema.dart) defines these indexes:
+[srs_schema.dart](../../lib/src/persistence/srs_schema.dart) defines these indexes:
 
 | Table | Indexed columns | Coverage |
 |---|---|---|
@@ -208,7 +208,7 @@ The `idx_position_knowledge_state_nextDueAt` and `idx_srs_review_state_nextDueAt
 
 **Finding 3-B: `srs_unlocked_decision` has a redundant index**
 
-[srs_schema.dart#L156-L159](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/srs_schema.dart#L156-L159):
+[srs_schema.dart#L156-L159](../../lib/src/persistence/srs_schema.dart#L156-L159):
 
 ```sql
 CREATE INDEX IF NOT EXISTS idx_srs_unlocked_decision_decisionId
@@ -222,11 +222,11 @@ But `decisionId` is already the PRIMARY KEY (line 150-151). SQLite automatically
 
 **Finding 3-C: `getChapterDueCounts` complex SQL is efficient**
 
-[sqlite_study_repository.dart#L735-L771](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L735-L771): The query joins `srs_decision` → `position_knowledge_state` and `srs_review_state` with GROUP BY `chapterId`. This uses `idx_srs_decision_chapterId` effectively. No N+1 pattern detected.
+[sqlite_study_repository.dart#L735-L771](../../lib/src/persistence/sqlite_study_repository.dart#L735-L771): The query joins `srs_decision` → `position_knowledge_state` and `srs_review_state` with GROUP BY `chapterId`. This uses `idx_srs_decision_chapterId` effectively. No N+1 pattern detected.
 
 **Finding 3-D: `deleteChapter` / `deleteStudy` per-canonical-id loop**
 
-[sqlite_study_repository.dart#L570-L595](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L570-L595):
+[sqlite_study_repository.dart#L570-L595](../../lib/src/persistence/sqlite_study_repository.dart#L570-L595):
 
 ```dart
 for (final canonicalId in canonicalIds) {
@@ -236,7 +236,7 @@ for (final canonicalId in canonicalIds) {
 }
 ```
 
-This is an N-query pattern: each canonical id fires 3 DELETE statements with a correlated subquery. For a chapter with 100 decisions, that's 300 round-trips. The study delete path at [line 370-405](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L370-L405) already chunks, but `deleteChapter` does not.
+This is an N-query pattern: each canonical id fires 3 DELETE statements with a correlated subquery. For a chapter with 100 decisions, that's 300 round-trips. The study delete path at [line 370-405](../../lib/src/persistence/sqlite_study_repository.dart#L370-L405) already chunks, but `deleteChapter` does not.
 
 - **Estimated impact**: 100–500 ms for large chapter deletes
 - **Priority**: 🟡 Medium effort
@@ -255,7 +255,7 @@ for (var i = 0; i < canonicalList.length; i += 400) {
 
 **Finding 3-E: `getReviewStatesByIds` full-table scan threshold**
 
-[sqlite_study_repository.dart#L1257-L1264](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L1257-L1264):
+[sqlite_study_repository.dart#L1257-L1264](../../lib/src/persistence/sqlite_study_repository.dart#L1257-L1264):
 
 ```dart
 if (ids.length > 800) {
@@ -267,7 +267,7 @@ if (ids.length > 800) {
 
 When >800 ids are requested, this reads the **entire** `srs_review_state` table and filters in memory. The comment says "scanning the ~400-row table avoids dozens of redundant SQLite round-trips over FFI." But the table is **not** ~400 rows in the real library — it has 33K+ mirrored rows (every decision has a mirror). This full-table scan at 33K rows is fast (~2–5 ms), but the assumption in the comment may be stale.
 
-Same pattern at [line 1060](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L1060-L1067) for `getKnowledgeStatesByCanonicalIds`.
+Same pattern at [line 1060](../../lib/src/persistence/sqlite_study_repository.dart#L1060-L1067) for `getKnowledgeStatesByCanonicalIds`.
 
 - **Estimated impact**: ~2–5 ms (the full scan may actually be faster than chunked IN queries for the real workload — **measure first**)
 - **Priority**: ⚪ Measure to validate the threshold
@@ -278,7 +278,7 @@ Same pattern at [line 1060](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src
 
 **Finding 4-A: `_DueTally.add()` per-decision map lookups with `putIfAbsent` closures**
 
-[review_service.dart#L260-L392](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L260-L392):
+[review_service.dart#L260-L392](../../lib/src/review/review_service.dart#L260-L392):
 
 The `add()` method is called once per decision (31K–34K times). Each call does:
 - 6+ `containsKey()` + nullable lookup pairs
@@ -292,7 +292,7 @@ These closures allocate even on the "absent" branch. For 60+ studies × 2 sides,
 
 **Finding 4-B: `_loadReviewData` creates intermediate sets and lists**
 
-[review_service.dart#L624-L646](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L624-L646):
+[review_service.dart#L624-L646](../../lib/src/review/review_service.dart#L624-L646):
 
 ```dart
 final distinctCanonical = canonicalIds.toSet().toList();     // 31K → Set → List
@@ -317,8 +317,8 @@ for (final d in decisions) {
 **Finding 4-C: Exposure throttle map copied on `checkpoint()` and `submitMove()`**
 
 As noted in Finding 2-A, `snapshotExposureThrottle()` creates a full copy. During a session:
-- `checkpoint()` copies it at [review_session.dart#L679](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/domain/review/review_session.dart#L679)
-- `submitMove()` reads the getter at [review_service.dart#L861](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/review/review_service.dart#L861)
+- `checkpoint()` copies it at [review_session.dart#L679](../../lib/src/domain/review/review_session.dart#L679)
+- `submitMove()` reads the getter at [review_service.dart#L861](../../lib/src/review/review_service.dart#L861)
 
 Two copies per move. The checkpoint copy is needed for rollback; the submitMove copy is for single-key reads only.
 
@@ -326,7 +326,7 @@ Two copies per move. The checkpoint copy is needed for rollback; the submitMove 
 
 **Finding 4-D: `decodeExpectedMoves` JSON parsing in hot row mapper**
 
-[json_adapters.dart#L58-L82](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/json_adapters.dart#L58-L82):
+[json_adapters.dart#L58-L82](../../lib/src/persistence/json_adapters.dart#L58-L82):
 
 A smart fast path already handles ~88% of single-move rows without JSON parsing. The fallback for multi-move decisions (`jsonDecode`) allocates a `List<dynamic>` + per-entry `Map<String, dynamic>`. At 31K decisions, ~12% (3.7K) hit the JSON path.
 
@@ -344,7 +344,7 @@ A smart fast path already handles ~88% of single-move rows without JSON parsing.
 
 **Finding 5-A: `_ActiveReviewView` watches 5 provider selectors individually**
 
-[review_screen.dart#L742-L749](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/view/review/review_screen.dart#L742-L749):
+[review_screen.dart#L742-L749](../../lib/src/view/review/review_screen.dart#L742-L749):
 
 ```dart
 final boardPrefs = ref.watch(boardPreferencesProvider);
@@ -369,7 +369,7 @@ final boardTheme = ref.watch(boardPreferencesProvider.select((p) => p.boardTheme
 
 **Finding 5-B: `ReviewScreen` top-level watches the entire controller**
 
-[review_screen.dart#L33](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/view/review/review_screen.dart#L33):
+[review_screen.dart#L33](../../lib/src/view/review/review_screen.dart#L33):
 
 ```dart
 final reviewStateAsync = ref.watch(reviewControllerProvider);
@@ -397,15 +397,15 @@ The review screen has 90 `const` occurrences — good density for a 1655-line fi
 
 **Finding 6-A: PGN import already offloads to isolate**
 
-[pgn_importer.dart#L446-L465](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/import/pgn_importer.dart#L446-L465): `importPgnAsync()` checks `shouldOffloadPgnWork()` and runs in an isolate for large inputs. Same for `computePgnHashAsync()`. This is well-designed.
+[pgn_importer.dart#L446-L465](../../lib/src/import/pgn_importer.dart#L446-L465): `importPgnAsync()` checks `shouldOffloadPgnWork()` and runs in an isolate for large inputs. Same for `computePgnHashAsync()`. This is well-designed.
 
 **Finding 6-B: Tree building is recursive with per-move `position.play()`**
 
-[pgn_importer.dart#L667-L751](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/import/pgn_importer.dart#L667-L751): `_buildChildren()` calls `position.parseSan()` and `position.play()` for every move. These are dartchess operations (~10–50 µs each) which are inherent to building a legal move tree. No shortcut exists without breaking correctness.
+[pgn_importer.dart#L667-L751](../../lib/src/import/pgn_importer.dart#L667-L751): `_buildChildren()` calls `position.parseSan()` and `position.play()` for every move. These are dartchess operations (~10–50 µs each) which are inherent to building a legal move tree. No shortcut exists without breaking correctness.
 
 **Finding 6-C: Hash computation walks the tree twice for PGN with pre-parsed games**
 
-[pgn_importer.dart#L240-L242](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/import/pgn_importer.dart#L240-L242):
+[pgn_importer.dart#L240-L242](../../lib/src/import/pgn_importer.dart#L240-L242):
 
 ```dart
 final hash = pgnHash ??
@@ -418,13 +418,13 @@ When `parsedGames` is provided but `pgnHash` is not, `computePgnHash` walks the 
 
 **Finding 6-D: `_countDescendantMoves` recursive count on error only**
 
-[pgn_importer.dart#L658-L664](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/import/pgn_importer.dart#L658-L664):
+[pgn_importer.dart#L658-L664](../../lib/src/import/pgn_importer.dart#L658-L664):
 
 This recursive count runs only when a move fails to parse — an error path. No hot-loop concern.
 
 **Finding 6-E: Import persistence is well-batched**
 
-[sqlite_study_repository.dart#L108-L136](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L108-L136): Chapters, nodes, and decisions are each inserted in a single batch within one transaction. Good.
+[sqlite_study_repository.dart#L108-L136](../../lib/src/persistence/sqlite_study_repository.dart#L108-L136): Chapters, nodes, and decisions are each inserted in a single batch within one transaction. Good.
 
 ---
 
@@ -432,7 +432,7 @@ This recursive count runs only when a move fails to parse — an error path. No 
 
 **Finding 7-A: Chapter trees are already lazy (PERF-FIX-46)**
 
-[sqlite_study_repository.dart#L1420-L1422](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L1420-L1422):
+[sqlite_study_repository.dart#L1420-L1422](../../lib/src/persistence/sqlite_study_repository.dart#L1420-L1422):
 
 ```dart
 rootResolver: treeJson != null && treeJson.isNotEmpty
@@ -440,7 +440,7 @@ rootResolver: treeJson != null && treeJson.isNotEmpty
     : null,
 ```
 
-Trees are decoded on first access via a lazy resolver. **However**, `_chapterRow()` at [line 1441](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L1441) eagerly encodes the tree:
+Trees are decoded on first access via a lazy resolver. **However**, `_chapterRow()` at [line 1441](../../lib/src/persistence/sqlite_study_repository.dart#L1441) eagerly encodes the tree:
 
 ```dart
 'treeJson': chapter.root != null ? jsonEncode(repertoireNodeToJson(chapter.root!)) : null,
@@ -452,7 +452,7 @@ Accessing `chapter.root` on write triggers the lazy resolver. This is **correct*
 
 **Finding 7-B: `getAllDecisions()` deserializes all `expectedMoves` eagerly**
 
-[sqlite_study_repository.dart#L709-L712](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L709-L712):
+[sqlite_study_repository.dart#L709-L712](../../lib/src/persistence/sqlite_study_repository.dart#L709-L712):
 
 ```dart
 Future<List<RepertoireDecision>> getAllDecisions() async {
@@ -472,7 +472,7 @@ Every decision's `expectedMoves` JSON is decoded during row mapping. This was me
 
 **Finding 7-C: `getAllReviewStates()` loads two full tables and merges**
 
-[sqlite_study_repository.dart#L1235-L1248](file:///home/mohamed/Desktop/Github/ChessSRS/lib/src/persistence/sqlite_study_repository.dart#L1235-L1248):
+[sqlite_study_repository.dart#L1235-L1248](../../lib/src/persistence/sqlite_study_repository.dart#L1235-L1248):
 
 ```dart
 Future<List<ReviewState>> getAllReviewStates() async {
