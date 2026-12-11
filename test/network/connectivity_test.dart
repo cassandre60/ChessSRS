@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:chess_srs/src/network/connectivity.dart';
@@ -23,6 +24,36 @@ final _deviceOfflineClient = MockClient((request) => throw const SocketException
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('isOnline', () {
+    test('returns true when any probe succeeds even if another fails first', () async {
+      final firstGate = Completer<void>();
+      final secondCompleter = Completer<http.Response>();
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        if (requests == 1) {
+          await firstGate.future;
+          throw const SocketException('offline');
+        }
+        return await secondCompleter.future;
+      });
+
+      final future = isOnline(client);
+      await pumpEventQueue();
+      // First probe fails while the second is still pending.
+      firstGate.complete();
+      await pumpEventQueue();
+      await pumpEventQueue();
+      await pumpEventQueue();
+      // Second probe succeeds later.
+      secondCompleter.complete(http.Response('', 200));
+      await pumpEventQueue();
+      await pumpEventQueue();
+
+      expect(await future, isTrue);
+    });
+  });
 
   group('isDeviceOnlineProvider', () {
     test('is true once the check succeeds', () async {
@@ -170,6 +201,39 @@ void main() {
         // Not even once the throttle window a duplicate would have been coalesced into expires.
         async.elapse(kConnectivityThrottleDelay * 2);
         expect(probes, 1);
+
+        async.flushTimers();
+      });
+    });
+
+    test('app resume triggers a connectivity check', () async {
+      var probes = 0;
+      final container = await makeContainer(
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(
+              () => MockClient((request) async {
+                if (request.url == internetCheckUris.first) probes++;
+                return http.Response('', 200);
+              }),
+            ),
+          ),
+        },
+      );
+      final binding = TestWidgetsFlutterBinding.instance;
+
+      fakeAsync((async) {
+        container.read(connectivityChangesProvider);
+        async.elapse(const Duration(seconds: 1));
+
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        async.elapse(const Duration(milliseconds: 100));
+        probes = 0;
+
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        async.elapse(const Duration(milliseconds: 100));
+
+        expect(probes, greaterThan(0), reason: 'resume must run a connectivity probe');
 
         async.flushTimers();
       });
