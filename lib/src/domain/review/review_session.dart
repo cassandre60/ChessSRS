@@ -71,7 +71,7 @@ class ReviewSession {
     this.remainingDailyQuota,
     this.remainingNewQuota,
     this.dynamicRepertoireMode = false,
-    this.unlockedDecisionIds = const {},
+    Set<String> unlockedDecisionIds = const {},
     this.countedToday = const {},
     this.nodeIndex = const {},
     this.freshIntroductionOrder,
@@ -79,6 +79,7 @@ class ReviewSession {
     Map<String, DateTime>? initialExposureThrottle,
     Random? random,
   }) : _random = random ?? Random(),
+       _initialUnlockedIds = unlockedDecisionIds,
        _studies = {for (final s in studies) s.id: s},
        _chapters = {for (final c in chapters) c.id: c},
        _reviewStates = Map<String, ReviewState>.from(reviewStates),
@@ -122,16 +123,8 @@ class ReviewSession {
         continue;
       }
       final state = _reviewStates[d.canonicalId] ?? _reviewStates[d.id];
-      // INV-068: a position with no review state has never been presented, so it
-      // is fresh rather than due. In dynamic repertoire mode, unreviewed positions
-      // are only introduced if explicitly unlocked.
       final status = dueStatusOf(state, now);
-      final isLearned = state != null && state.repetitionCount > 0;
-      final isUnlocked =
-          !dynamicRepertoireMode ||
-          isLearned ||
-          unlockedDecisionIds.contains(d.id) ||
-          unlockedDecisionIds.contains(d.canonicalId);
+      final isUnlocked = _isActiveInDynamicMode(d, state);
       final isDue = dynamicRepertoireMode ? (status.isDue && isUnlocked) : status.isDue;
       if (mode == ReviewMode.practice || isDue || (status.isFresh && isUnlocked)) {
         // In multi-study scope, deduplicate shared canonical transpositions
@@ -226,10 +219,13 @@ class ReviewSession {
       }
     }
 
-    // Index the queued chapters' tree-free decision maps.
+    // Index the queued chapters' tree-free decision maps, plus any chapter
+    // whose decisions already carry their v21 fenKey (tree-free, O(decisions)).
     final neededChapterIds = _unbufferedQueue.map((d) => d.chapterId).toSet();
     for (final chapter in chapters) {
-      if (neededChapterIds.contains(chapter.id)) {
+      final chDecisions = _decisionsByChapter[chapter.id];
+      if (neededChapterIds.contains(chapter.id) ||
+          (chDecisions != null && chDecisions.every((d) => d.fenKey != null))) {
         _indexChapterDecisions(chapter);
       }
     }
@@ -346,7 +342,12 @@ class ReviewSession {
   /// Off-line-but-book moves accepted (INV-065); off keeps strict grading.
   final TransposeScope transposeScope;
   final bool dynamicRepertoireMode;
-  final Set<String> unlockedDecisionIds;
+  final Set<String> _initialUnlockedIds;
+  final Set<String> _sessionUnlockedIds = {};
+
+  Set<String> get unlockedDecisionIds => _sessionUnlockedIds.isEmpty
+      ? _initialUnlockedIds
+      : Set.unmodifiable({..._initialUnlockedIds, ..._sessionUnlockedIds});
 
   /// Canonical ids already counted toward today's quota before this session.
   final Set<String> countedToday;
@@ -460,6 +461,19 @@ class ReviewSession {
     if (chapter != null) _indexChapterNodes(chapter);
   }
 
+  /// Indexes decision maps only for chapters whose decisions carry their v21
+  /// `fenKey` (100% tree-free, O(decisions)). Never decodes chapter trees.
+  void _ensureTreeFreeDecisionMapsIndexed() {
+    if (_decisionIndexedChapterIds.length >= _chaptersList.length) return;
+    for (final c in _chaptersList) {
+      if (_decisionIndexedChapterIds.contains(c.id)) continue;
+      final chDecisions = _decisionsByChapter[c.id];
+      if (chDecisions != null && chDecisions.every((d) => d.fenKey != null)) {
+        _indexChapterDecisions(c);
+      }
+    }
+  }
+
   void _ensureAllChaptersIndexed() {
     if (_allChaptersIndexed) return;
     for (final c in _chaptersList) {
@@ -482,6 +496,7 @@ class ReviewSession {
     await Future<void>.delayed(Duration.zero);
     for (final c in _chaptersList) {
       if (_allChaptersIndexed) return;
+      _indexChapterDecisions(c);
       if (_nodeIndexedChapterIds.contains(c.id)) continue;
       _indexChapterNodes(c);
       await Future<void>.delayed(Duration.zero);
@@ -522,12 +537,48 @@ class ReviewSession {
   bool wasFreshAtQueueTime(String canonicalId) => _freshAtQueueTime.contains(canonicalId);
 
   /// Canonical ids the new-position allowance admitted into this session (INV-068).
-  ///
-  /// The allowance decides how many never-presented positions the session may
-  /// introduce. The ones it held back are not queued, and a walk that reaches
-  /// one must not ask it either — otherwise the cap is bypassed by answering
-  /// the position above it.
   final Set<String> _admittedFreshIds = {};
+
+  ReviewState? _stateOf(RepertoireDecision d) =>
+      _reviewStates[d.canonicalId] ?? _reviewStates[d.id];
+
+  static bool _hasHistory(ReviewState? s) =>
+      s != null && (s.repetitionCount > 0 || s.lapseCount > 0);
+
+  bool _isUnlocked(RepertoireDecision d) =>
+      _initialUnlockedIds.contains(d.id) ||
+      _initialUnlockedIds.contains(d.canonicalId) ||
+      _sessionUnlockedIds.contains(d.id) ||
+      _sessionUnlockedIds.contains(d.canonicalId);
+
+  bool _isActiveInDynamicMode(RepertoireDecision d, [ReviewState? s]) =>
+      !dynamicRepertoireMode || _hasHistory(s ?? _stateOf(d)) || _isUnlocked(d);
+
+  bool _hasActiveDescendant(RepertoireNode node, Map<String, bool> memo) =>
+      memo[node.id] ??= node.children.any((c) {
+        final d = _decisionForNode[c.id];
+        return (d != null && (_hasHistory(_stateOf(d)) || _isUnlocked(d))) ||
+            _hasActiveDescendant(c, memo);
+      });
+
+  List<String> _adoptBranch(RepertoireNode node, {required bool requireInactiveHead}) {
+    if (requireInactiveHead) {
+      final head = _firstDecisionInSubtree(node);
+      if (head == null || _isActiveInDynamicMode(head)) return const [];
+    }
+    final adopted = <String>[];
+    void walk(RepertoireNode n) {
+      final d = _decisionForNode[n.id];
+      if (d != null && !_isActiveInDynamicMode(d)) {
+        _sessionUnlockedIds.addAll([d.id, d.canonicalId]);
+        adopted.add(d.id);
+      }
+      n.children.forEach(walk);
+    }
+
+    walk(node);
+    return adopted;
+  }
 
   /// Whether [d] is a fresh position the day's allowance held back; practice is exempt (INV-068).
   bool _isHeldBackFresh(RepertoireDecision d) =>
@@ -539,17 +590,9 @@ class ReviewSession {
   ///
   /// A walk that reaches a fresh position while due work is queued stops there;
   /// only positions still in the queue count.
-  bool _hasQueuedDueWork(DateTime now) {
-    for (final d in _dueQueue) {
-      final state = _reviewStates[d.canonicalId] ?? _reviewStates[d.id];
-      if (dueStatusOf(state, now).isDue) return true;
-    }
-    for (final d in _unbufferedQueue) {
-      final state = _reviewStates[d.canonicalId] ?? _reviewStates[d.id];
-      if (dueStatusOf(state, now).isDue) return true;
-    }
-    return false;
-  }
+  bool _hasQueuedDueWork(DateTime now) =>
+      _dueQueue.any((d) => dueStatusOf(_stateOf(d), now).isDue) ||
+      _unbufferedQueue.any((d) => dueStatusOf(_stateOf(d), now).isDue);
 
   void _refillPrefetchBuffer() {
     if (prefetchBatchSize == null) {
@@ -620,6 +663,10 @@ class ReviewSession {
   /// can persist the daily cap and reseed the next session. See review-2 C1.
   Map<String, DateTime> get exposureThrottle => _coordinator.snapshotExposureThrottle();
 
+  /// Returns the last auto-traversal exposure timestamp for [canonicalId] in O(1),
+  /// without copying the exposure throttle map on the move hot path (INV-050).
+  DateTime? exposureTimeFor(String canonicalId) => _coordinator.exposureTimeFor(canonicalId);
+
   /// Returns the chapter with [chapterId] if present in this session.
   Chapter? getChapter(String chapterId) => _chapters[chapterId];
 
@@ -634,6 +681,8 @@ class ReviewSession {
       pendingRetestIds: Set<String>.of(_pendingRetest),
       currentPrompt: _currentPrompt,
       exposureThrottle: _coordinator.snapshotExposureThrottle(),
+      sessionUnlockedIds: Set<String>.of(_sessionUnlockedIds),
+      admittedFreshIds: Set<String>.of(_admittedFreshIds),
     );
   }
 
@@ -661,6 +710,12 @@ class ReviewSession {
     _pendingRetest
       ..clear()
       ..addAll(checkpoint.pendingRetestIds);
+    _sessionUnlockedIds
+      ..clear()
+      ..addAll(checkpoint.sessionUnlockedIds);
+    _admittedFreshIds
+      ..clear()
+      ..addAll(checkpoint.admittedFreshIds);
     _currentPrompt = checkpoint.currentPrompt;
     _coordinator.restoreExposureThrottle(checkpoint.exposureThrottle);
   }
@@ -700,14 +755,26 @@ class ReviewSession {
       // If the user played a move via transposition (e.g. played 2. e5 when the
       // prompt expected 2. exd5), mark the decision corresponding to the move
       // actually played as completed and dequeue it so it is not asked again.
-      if (transposedStart != null) {
-        final playedDecisions = _decisionsByFenKey[prompt.fenKey]?.where(
-          (d) => d.expectedMoves.any((m) => m.matches(expectedMatch)),
-        );
-        if (playedDecisions != null) {
-          for (final d in playedDecisions) {
-            _completedDecisionIds.add(d.canonicalId);
-            _dequeueDecision(d);
+      // In multi-study review (scope.studyId == null && scope.chapterId == null),
+      // answering a board position (fenKey) once retires all queued cross-study
+      // decisions at that fenKey for the session (INV-020, INV-065).
+      final isMultiStudyScope =
+          scope.studyId == null && scope.chapterId == null && _studies.length > 1;
+      if (transposedStart != null || (isMultiStudyScope && transposeScope != TransposeScope.off)) {
+        _ensureTreeFreeDecisionMapsIndexed();
+        final sameFenDecisions = _decisionsByFenKey[prompt.fenKey];
+        if (sameFenDecisions != null) {
+          for (final d in sameFenDecisions) {
+            if (d.id == decision.id ||
+                d.canonicalId == decision.canonicalId ||
+                _pendingRetest.contains(d.canonicalId)) {
+              continue;
+            }
+            if ((transposedStart != null && d.expectedMoves.any((m) => m.matches(expectedMatch))) ||
+                (isMultiStudyScope && d.fenKey != null)) {
+              _completedDecisionIds.add(d.canonicalId);
+              _dequeueDecision(d);
+            }
           }
         }
       }
@@ -907,6 +974,26 @@ class ReviewSession {
       // marker set by the lapse (review-3 C2).
       _completedDecisionIds.add(prompt.decision.canonicalId);
       _pendingRetest.remove(prompt.decision.canonicalId);
+      final isMultiStudyScope =
+          scope.studyId == null && scope.chapterId == null && _studies.length > 1;
+      if (transposedStart != null || (isMultiStudyScope && transposeScope != TransposeScope.off)) {
+        _ensureTreeFreeDecisionMapsIndexed();
+        final sameFenDecisions = _decisionsByFenKey[prompt.fenKey];
+        if (sameFenDecisions != null) {
+          for (final d in sameFenDecisions) {
+            if (d.id == prompt.decision.id ||
+                d.canonicalId == prompt.decision.canonicalId ||
+                _pendingRetest.contains(d.canonicalId)) {
+              continue;
+            }
+            if ((transposedStart != null && d.expectedMoves.any((m) => m.matches(expectedMatch))) ||
+                (isMultiStudyScope && d.fenKey != null)) {
+              _completedDecisionIds.add(d.canonicalId);
+              _dequeueDecision(d);
+            }
+          }
+        }
+      }
       return _continueWithCorrectMove(
         prompt: prompt,
         expectedMatch: expectedMatch,
@@ -943,15 +1030,19 @@ class ReviewSession {
     // the session. Without the memo every level re-walks its entire subtree,
     // making one move cost O(depth x subtree) instead of O(tree) (INV-050).
     final dueCountMemo = <String, int>{};
+    final activeDescMemo = <String, bool>{};
     final autoPlayed = <AutoPlayedMove>[];
     final sideEffects = <ReviewState>[];
-    // Whether the session still holds due work (INV-068). Scanned once per
-    // walk and reused: the queue does not change while the walk runs, and the
-    // scan is O(queue), so re-reading it per step would cost O(steps x queue)
-    // on the move path (INV-050).
     bool? hasQueuedDueWorkCached;
     // A transposed acceptance traverses from the reached line instead.
     var activeNode = startNode ?? _findChildForMove(prompt.currentNode, expectedMatch);
+    final adopted =
+        (mode == ReviewMode.srs &&
+            dynamicRepertoireMode &&
+            activeNode != null &&
+            (startNode != null || (prompt.currentNode?.children.length ?? 0) > 1))
+        ? _adoptBranch(activeNode, requireInactiveHead: startNode == null)
+        : const <String>[];
 
     while (activeNode != null) {
       if (activeNode.children.isEmpty) {
@@ -977,35 +1068,30 @@ class ReviewSession {
       if (nextDecision != null) {
         final decState = _reviewStates[nextDecision.canonicalId] ?? _reviewStates[nextDecision.id];
         final isDue = _isDecisionDue(nextDecision, decState, now);
-        final isLearned = decState != null && decState.repetitionCount > 0;
-        final isUnlocked =
-            !dynamicRepertoireMode ||
-            isLearned ||
-            unlockedDecisionIds.contains(nextDecision.id) ||
-            unlockedDecisionIds.contains(nextDecision.canonicalId);
+        final isUnlocked = _isActiveInDynamicMode(nextDecision, decState);
         final isQuotaExhausted =
             mode == ReviewMode.srs &&
             remainingDailyQuota != null &&
             _newlyCompletedToday >= remainingDailyQuota!;
-        // Full line quizzes every step in order, even when not yet due. The
-        // quota still caps prompted work — but it ends the walk instead of
-        // auto-playing the user's own moves past it. In dynamic mode, locked
-        // branches end the walk: unchosen moves must never be quizzed.
-        if (mode == ReviewMode.srs && dynamicRepertoireMode && !isUnlocked) break;
+        final hasActiveDesc =
+            !isUnlocked &&
+            mode == ReviewMode.srs &&
+            dynamicRepertoireMode &&
+            _hasActiveDescendant(opponentChild, activeDescMemo);
+        if (mode == ReviewMode.srs && dynamicRepertoireMode && !isUnlocked && !hasActiveDesc) break;
         if (isQuotaExhausted && continuity == ReviewContinuity.fullLine) break;
-        // INV-068: a position that was never presented is fresh, not due. The
-        // session introduces fresh positions under the day's new-position
-        // allowance, so a walk that reaches one asks it only if the allowance
-        // admitted it.
         final isFreshPosition = mode == ReviewMode.srs && dueStatusOf(decState, now).isFresh;
+        if (isFreshPosition &&
+            dynamicRepertoireMode &&
+            !_admittedFreshIds.contains(nextDecision.canonicalId) &&
+            (_sessionUnlockedIds.contains(nextDecision.id) ||
+                (continuity == ReviewContinuity.fullLine && hasActiveDesc)) &&
+            (remainingNewQuota == null || _admittedFreshIds.length < remainingNewQuota!)) {
+          _admittedFreshIds.add(nextDecision.canonicalId);
+        }
         final freshHeldBack =
             isFreshPosition && !_admittedFreshIds.contains(nextDecision.canonicalId);
-        // Fresh also waits for the due work: the session serves recall work
-        // before introductions. Two modes are exempt from that ordering, each
-        // because the user asked for the material explicitly: dynamic mode
-        // (an unlocked line is the user's own request) and full-line
-        // continuity (every line is played whole). The allowance cap still
-        // applies to both.
+        // Fresh also waits for due work unless dynamic mode or full-line continuity applies.
         final freshOvertakesDueWork =
             isFreshPosition &&
             !dynamicRepertoireMode &&
@@ -1036,6 +1122,7 @@ class ReviewSession {
             nextPrompt: _currentPrompt,
             sessionComplete: false,
             sideEffectStates: sideEffects,
+            adoptedDecisionIds: adopted,
           );
         }
       }
@@ -1118,6 +1205,7 @@ class ReviewSession {
       nextPrompt: _currentPrompt,
       sessionComplete: isComplete,
       sideEffectStates: sideEffects,
+      adoptedDecisionIds: adopted,
     );
   }
 
@@ -1221,7 +1309,9 @@ class ReviewSession {
       // position instead.
       final start = _lineStartFor(nextDecision);
       final startAlreadyAsked =
-          start != null && _askedPromptDecisionIds.contains(start.decision.id);
+          start != null &&
+          (_askedPromptDecisionIds.contains(start.decision.id) ||
+              _askedPromptDecisionIds.contains(start.decision.canonicalId));
       if (start != null && startAlreadyAsked) {
         // Direct delivery: a plain board jump — the target is prompted at
         // its own position with the machine touching nothing. Only the
@@ -1270,11 +1360,7 @@ class ReviewSession {
       if (candidate == null) continue;
       if (mode == ReviewMode.srs && dynamicRepertoireMode) {
         final state = _reviewStates[candidate.canonicalId] ?? _reviewStates[candidate.id];
-        final unlocked =
-            unlockedDecisionIds.contains(candidate.id) ||
-            unlockedDecisionIds.contains(candidate.canonicalId);
-        final learned = state != null && state.repetitionCount > 0;
-        if (!unlocked && !learned) continue;
+        if (!_isActiveInDynamicMode(candidate, state)) continue;
       }
       if (candidate.id == target.id && candidate.canonicalId == target.canonicalId) {
         return null;
@@ -1287,6 +1373,7 @@ class ReviewSession {
 
   ReviewPrompt _buildPrompt({required RepertoireDecision decision, RepertoireNode? node}) {
     _askedPromptDecisionIds.add(decision.id);
+    _askedPromptDecisionIds.add(decision.canonicalId);
     final chapter = _chapters[decision.chapterId];
     final study = _studies[decision.studyId];
 
@@ -1294,10 +1381,11 @@ class ReviewSession {
         node?.fen ??
         chapter?.startingFen ??
         'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-    final fenKey = node?.fenKey ?? fen;
+    final fenKey = node?.fenKey ?? decision.fenKey ?? fen;
     final side = sideFromFen(fen);
     final parentNode = node != null ? _parentOfNode[node.id] : null;
     final moveHistory = _moveHistoryForNode(node?.id);
+    final expectedMoves = _mergedExpectedMoves(decision, fenKey);
 
     return ReviewPrompt(
       decision: decision,
@@ -1307,7 +1395,7 @@ class ReviewSession {
       fen: fen,
       fenKey: fenKey,
       sideToMove: side,
-      expectedMoves: decision.expectedMoves,
+      expectedMoves: expectedMoves,
       currentNode: node,
       comment: node?.comment,
       chapterTitle: chapter?.title,
@@ -1316,6 +1404,38 @@ class ReviewSession {
       incomingMove: node?.incomingMove,
       moveHistory: moveHistory,
     );
+  }
+
+  /// All repertoire moves recorded at [fenKey] across the active scope (with
+  /// [decision]'s own moves first), so a learner reviewing a board position
+  /// sees and can play every valid repertoire move for that FEN regardless of
+  /// which chapter or move order prompted it (INV-020, INV-065).
+  List<RepertoireMove> _mergedExpectedMoves(RepertoireDecision decision, String fenKey) {
+    if (transposeScope == TransposeScope.off) return decision.expectedMoves;
+    _ensureTreeFreeDecisionMapsIndexed();
+    final siblings = _decisionsByFenKey[fenKey];
+    if (siblings == null || siblings.length <= 1) return decision.expectedMoves;
+    final merged = <RepertoireMove>[...decision.expectedMoves];
+    for (final other in siblings) {
+      if (other.id == decision.id || other.fenKey == null) continue;
+      final chapter = _chapters[other.chapterId];
+      if (chapter == null ||
+          !scope.matches(
+            studyId: chapter.studyId,
+            chapterId: chapter.id,
+            openingFamily: chapter.opening,
+            side: chapter.orientation,
+          ) ||
+          (transposeScope == TransposeScope.withinStudy && other.studyId != decision.studyId)) {
+        continue;
+      }
+      for (final m in other.expectedMoves) {
+        if (!merged.any((existing) => existing.matches(m))) {
+          merged.add(m);
+        }
+      }
+    }
+    return merged;
   }
 
   List<String> _moveHistoryForNode(String? nodeId) {
@@ -1354,15 +1474,48 @@ class ReviewSession {
     }
   }
 
-  /// Resolves the played move: the expected match, else the transposed
-  /// line's incoming move when the scope covers it (else null).
+  /// Resolves the played move: the primary decision's expected match, any
+  /// in-scope decision's expected move at the same `fenKey`, else the
+  /// transposed line's incoming move when the scope covers it (else null).
   ({RepertoireMove expected, RepertoireNode? start})? _resolvePlayedMove(
     ReviewPrompt prompt,
     RepertoireMove movePlayed,
   ) {
-    final direct = prompt.expectedMoves.where((exp) => exp.matches(movePlayed)).firstOrNull;
-    if (direct != null) return (expected: direct, start: null);
+    final primaryDirect = prompt.decision.expectedMoves
+        .where((exp) => exp.matches(movePlayed))
+        .firstOrNull;
+    if (primaryDirect != null) return (expected: primaryDirect, start: null);
     if (transposeScope == TransposeScope.off) return null;
+
+    // Check all in-scope decisions at the exact same 4-field FEN (INV-020, INV-065).
+    _ensureTreeFreeDecisionMapsIndexed();
+    final sameFenDecisions = _decisionsByFenKey[prompt.fenKey];
+    if (sameFenDecisions != null) {
+      for (final d in sameFenDecisions) {
+        if (d.id == prompt.decision.id || d.fenKey == null) continue;
+        final chapter = _chapters[d.chapterId];
+        if (chapter == null ||
+            !scope.matches(
+              studyId: chapter.studyId,
+              chapterId: chapter.id,
+              openingFamily: chapter.opening,
+              side: chapter.orientation,
+            ) ||
+            (transposeScope == TransposeScope.withinStudy && d.studyId != prompt.studyId)) {
+          continue;
+        }
+        final match = d.expectedMoves.where((exp) => exp.matches(movePlayed)).firstOrNull;
+        if (match != null) {
+          _ensureChapterNodesIndexed(d.chapterId);
+          final dNode = _nodesById[d.nodeId];
+          final child = dNode?.childForMove(match);
+          if (child != null) {
+            return (expected: match, start: child);
+          }
+        }
+      }
+    }
+
     final target = _findTransposedNode(prompt, movePlayed);
     if (target == null) return null;
     final incoming = target.incomingMove;
@@ -1551,11 +1704,8 @@ class ReviewSession {
 
   bool _isDecisionDue(RepertoireDecision d, ReviewState? state, DateTime now) {
     if (mode == ReviewMode.practice) return true;
-    final isLearned = state != null && state.repetitionCount > 0;
-    if (!dynamicRepertoireMode) return state == null || state.isDueAt(now);
-    return isLearned
-        ? state.isDueAt(now)
-        : (unlockedDecisionIds.contains(d.id) || unlockedDecisionIds.contains(d.canonicalId));
+    if (!_isActiveInDynamicMode(d, state)) return false;
+    return state == null || state.isDueAt(now);
   }
 
   RepertoireNode _selectWeighted(
@@ -1684,6 +1834,8 @@ class ReviewSessionCheckpoint {
     required this.pendingRetestIds,
     required this.currentPrompt,
     required this.exposureThrottle,
+    required this.sessionUnlockedIds,
+    required this.admittedFreshIds,
   });
 
   final Map<String, ReviewState> reviewStates;
@@ -1694,4 +1846,6 @@ class ReviewSessionCheckpoint {
   final Set<String> pendingRetestIds;
   final ReviewPrompt? currentPrompt;
   final Map<String, DateTime> exposureThrottle;
+  final Set<String> sessionUnlockedIds;
+  final Set<String> admittedFreshIds;
 }
