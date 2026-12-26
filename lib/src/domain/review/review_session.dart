@@ -98,7 +98,7 @@ class ReviewSession {
         coordinator ??
         GraphAwareReviewCoordinator(
           scheduler: scheduler,
-          repo: _SessionReviewStateRepository(this),
+          repo: _ReviewStateRepository(_session),
           // The session's clock decides which day an instant falls on, so the
           // store's UTC instants and the clock's local time are compared in
           // one frame (INV-028).
@@ -1786,11 +1786,12 @@ class ReviewSession {
   }
 }
 
-class _SessionReviewStateRepository implements ReviewStateRepository {
-  _SessionReviewStateRepository(this._session);
+// Minimal review state repository used by [GraphAwareReviewCoordinator].
+class _ReviewStateRepository {
+  _ReviewStateRepository(ReviewSession session) : _session = session;
+
   final ReviewSession _session;
 
-  @override
   ReviewState? get(String decisionId) {
     final decision =
         _session._decisionsById[decisionId] ?? _session._decisionsByCanonicalId[decisionId];
@@ -1800,7 +1801,6 @@ class _SessionReviewStateRepository implements ReviewStateRepository {
     return _session._reviewStates[decisionId];
   }
 
-  @override
   void put(String decisionId, ReviewState state) {
     _session._reviewStates[decisionId] = state;
     final decision =
@@ -1811,10 +1811,8 @@ class _SessionReviewStateRepository implements ReviewStateRepository {
     }
   }
 
-  @override
   List<String> childrenOf(String decisionId) => _session._childDecisionIdsOf(decisionId);
 
-  @override
   String? canonicalIdFor(String fen4, String expectedMoveUci) =>
       _session._canonicalByFenMove['$fen4|$expectedMoveUci'];
 }
