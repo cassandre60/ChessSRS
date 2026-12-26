@@ -29,29 +29,32 @@ void main() {
       expect(find.text('hidden'), findsNothing);
     });
 
-    testWidgets('shows child when ratings are hidden only in-game and not in an active game', (
+    testWidgets(
+      'shows child when ratings are hidden only in-game and not in an active game',
+      (tester) async {
+        final app = await makeTestProviderScopeApp(
+          tester,
+          home: const RatingPrefAware(
+            child: Text('rating'),
+            orElse: Text('hidden'),
+          ),
+          overrides: {
+            showRatingsPrefProvider: showRatingsPrefProvider.overrideWith(
+              (ref) async => ShowRatings.exceptInGame,
+            ),
+          },
+        );
+        await tester.pumpWidget(app);
+        await tester.pump();
+
+        expect(find.text('rating'), findsOneWidget);
+        expect(find.text('hidden'), findsNothing);
+      },
+    );
+
+    testWidgets('shows orElse when ratings are hidden in an active game', (
       tester,
     ) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const RatingPrefAware(
-          child: Text('rating'),
-          orElse: Text('hidden'),
-        ),
-        overrides: {
-          showRatingsPrefProvider: showRatingsPrefProvider.overrideWith(
-            (ref) async => ShowRatings.exceptInGame,
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      await tester.pump();
-
-      expect(find.text('rating'), findsOneWidget);
-      expect(find.text('hidden'), findsNothing);
-    });
-
-    testWidgets('shows orElse when ratings are hidden in an active game', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const RatingPrefAware(
