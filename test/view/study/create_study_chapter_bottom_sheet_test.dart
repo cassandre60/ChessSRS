@@ -469,11 +469,8 @@ void main() {
                 if (request.url.path == '/api/study/test-id/import-pgn' &&
                     request.method == 'POST') {
                   requestCount++;
-                  // delayed so that the in-flight state lasts long enough to be rendered
-                  return Future.delayed(
-                    const Duration(milliseconds: 50),
-                    () => mockResponse('', 400),
-                  );
+                  // mocked response (no artificial delay needed with MockClient)
+                  return mockResponse('', 400);
                 }
                 return mockResponse('', 404);
               }),
