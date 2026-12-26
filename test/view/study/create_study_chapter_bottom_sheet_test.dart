@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:chess_srs/src/design/design.dart';
@@ -453,6 +454,11 @@ void main() {
 
       var requestCount = 0;
 
+      // Hangs the import-pgn response until the test releases it, so the
+      // in-flight (submitting) state can be observed deterministically without
+      // real-time delays.
+      final releaseResponse = Completer<void>();
+
       final app = await makeTestProviderScopeApp(
         tester,
         home: TestBottomSheetOpener(
@@ -469,8 +475,7 @@ void main() {
                 if (request.url.path == '/api/study/test-id/import-pgn' &&
                     request.method == 'POST') {
                   requestCount++;
-                  // mocked response (no artificial delay needed with MockClient)
-                  return mockResponse('', 400);
+                  return releaseResponse.future.then((_) => mockResponse('', 400));
                 }
                 return mockResponse('', 404);
               }),
@@ -495,7 +500,8 @@ void main() {
       expect(pill.onPressed, isNull);
       await tester.tap(find.text('Create chapter'));
 
-      await tester.pump(const Duration(milliseconds: 100)); // let the request fail
+      releaseResponse.complete(); // let the request fail now
+      await tester.pump();
       await tester.pumpAndSettle();
 
       expect(requestCount, 1);
