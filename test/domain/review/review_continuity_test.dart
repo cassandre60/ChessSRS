@@ -4,10 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('ReviewContinuity', () {
     test('has stable values and order', () {
-      expect(ReviewContinuity.values, const [
-        ReviewContinuity.dueOnly,
-        ReviewContinuity.fullLine,
-      ]);
+      expect(ReviewContinuity.values, const [ReviewContinuity.dueOnly, ReviewContinuity.fullLine]);
     });
 
     test('has stable names', () {
