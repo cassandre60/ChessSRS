@@ -8,8 +8,8 @@ void main() {
   group('EvaluationContext', () {
     test('stores id, variant and initial position', () {
       const id = StringId('game-1');
-      final position = Chess.initial;
-      final context = EvaluationContext(
+      const position = Chess.initial;
+      const context = EvaluationContext(
         id: id,
         variant: Variant.standard,
         initialPosition: position,
@@ -21,23 +21,23 @@ void main() {
     });
 
     test('value equality is based on all fields', () {
-      final a = EvaluationContext(
-        id: const StringId('same'),
+      const a = EvaluationContext(
+        id: StringId('same'),
         variant: Variant.standard,
         initialPosition: Chess.initial,
       );
-      final b = EvaluationContext(
-        id: const StringId('same'),
+      const b = EvaluationContext(
+        id: StringId('same'),
         variant: Variant.standard,
         initialPosition: Chess.initial,
       );
-      final differentId = EvaluationContext(
-        id: const StringId('other'),
+      const differentId = EvaluationContext(
+        id: StringId('other'),
         variant: Variant.standard,
         initialPosition: Chess.initial,
       );
-      final differentVariant = EvaluationContext(
-        id: const StringId('same'),
+      const differentVariant = EvaluationContext(
+        id: StringId('same'),
         variant: Variant.chess960,
         initialPosition: Chess.initial,
       );
@@ -57,8 +57,8 @@ void main() {
     });
 
     test('copyWith updates only the specified field', () {
-      final original = EvaluationContext(
-        id: const StringId('original'),
+      const original = EvaluationContext(
+        id: StringId('original'),
         variant: Variant.standard,
         initialPosition: Chess.initial,
       );
