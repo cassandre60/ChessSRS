@@ -1,6 +1,6 @@
 import 'package:chess_srs/src/theme.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('CustomTheme', () {
@@ -51,7 +51,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: ThemeData(colorScheme: const ColorScheme.light(), extensions: [custom]),
+          theme: ThemeData(colorScheme: const ColorScheme.light(), extensions: const [custom]),
           home: Builder(
             builder: (context) {
               resolved = context.lichessTheme;
