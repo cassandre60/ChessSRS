@@ -16,7 +16,10 @@ void main() {
     test('copyWith overrides provided values', () {
       const theme = CustomTheme(rowEven: Color(0xFF111111), rowOdd: Color(0xFF222222));
 
-      final copied = theme.copyWith(rowEven: const Color(0xFFAAAAAA), rowOdd: const Color(0xFFBBBBBB));
+      final copied = theme.copyWith(
+        rowEven: const Color(0xFFAAAAAA),
+        rowOdd: const Color(0xFFBBBBBB),
+      );
 
       expect(copied.rowEven, const Color(0xFFAAAAAA));
       expect(copied.rowOdd, const Color(0xFFBBBBBB));
@@ -48,10 +51,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: ThemeData(
-            colorScheme: const ColorScheme.light(),
-            extensions: [custom],
-          ),
+          theme: ThemeData(colorScheme: const ColorScheme.light(), extensions: [custom]),
           home: Builder(
             builder: (context) {
               resolved = context.lichessTheme;
