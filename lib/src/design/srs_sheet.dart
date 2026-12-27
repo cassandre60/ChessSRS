@@ -263,6 +263,7 @@ class SrsFieldStyle {
         labelStyle: text.copyWith(color: _c.ink3),
         hintText: hintText,
         hintStyle: text.copyWith(color: _c.ink3),
+        errorText: errorText,
         errorStyle: TextStyle(fontFamily: SrsText.ui, fontSize: 13, color: _c.ink),
         border: UnderlineInputBorder(borderSide: BorderSide(color: _c.hairline)),
         enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: _c.hairline)),
