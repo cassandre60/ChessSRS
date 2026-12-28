@@ -70,9 +70,7 @@ void main() {
 
     test('page filters by method, url, or error message', () async {
       await storage.save(entry('a', method: 'GET', url: 'https://lichess.org/api/account'));
-      await storage.save(
-        entry('b', method: 'POST', url: 'https://lichess.org/api/puzzle'),
-      );
+      await storage.save(entry('b', method: 'POST', url: 'https://lichess.org/api/puzzle'));
       await storage.save(
         entry(
           'c',
