@@ -25,7 +25,7 @@ void main() {
     });
 
     test('returns null when the platform channel throws a PlatformException', () async {
-      messenger.setMockMethodCallHandler(channel, (call) async {
+      messenger.setMockMethodCallHandler(channel, (call) {
         throw PlatformException(code: 'unavailable', message: 'nope');
       });
 
@@ -33,7 +33,7 @@ void main() {
     });
 
     test('returns null when the platform channel is missing', () async {
-      messenger.setMockMethodCallHandler(channel, (call) async {
+      messenger.setMockMethodCallHandler(channel, (call) {
         throw MissingPluginException('no implementation');
       });
 
