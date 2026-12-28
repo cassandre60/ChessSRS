@@ -63,8 +63,8 @@ void main() {
       final activity = UserActivity(
         startTime: DateTime.utc(2026, 1, 2),
         endTime: DateTime.utc(2026, 1, 2, 1),
-        games: IMap({
-          Perf.blitz: const UserActivityScore(
+        games: IMap(const {
+          Perf.blitz: UserActivityScore(
             win: 3,
             loss: 1,
             draw: 2,
