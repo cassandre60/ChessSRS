@@ -17,10 +17,7 @@ Future<void> pump(
     tester,
     home: Consumer(
       builder: (context, ref, _) {
-        ref.listen(
-          _mutation,
-          (_, next) => showSignInErrorSnackBar(context, next),
-        );
+        ref.listen(_mutation, (_, next) => showSignInErrorSnackBar(context, next));
         return ElevatedButton(
           onPressed: () {
             _mutation.run(ref, cb).ignore();
@@ -35,9 +32,7 @@ Future<void> pump(
 
 void main() {
   group('showSignInErrorSnackBar', () {
-    testWidgets('shows an error snackbar for a sign-in failure', (
-      tester,
-    ) async {
+    testWidgets('shows an error snackbar for a sign-in failure', (tester) async {
       await pump(tester, cb: (_) async => throw Exception('oauth failed'));
 
       await tester.tap(find.text('Run'));
@@ -48,13 +43,8 @@ void main() {
       expect(find.text('Something went wrong.'), findsOneWidget);
     });
 
-    testWidgets('does not show a snackbar when sign-in is cancelled', (
-      tester,
-    ) async {
-      await pump(
-        tester,
-        cb: (_) async => throw const SignInCancelledException(),
-      );
+    testWidgets('does not show a snackbar when sign-in is cancelled', (tester) async {
+      await pump(tester, cb: (_) async => throw const SignInCancelledException());
 
       await tester.tap(find.text('Run'));
       await tester.pump();
