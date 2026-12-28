@@ -1,8 +1,7 @@
+import 'package:chess_srs/src/widgets/board_thumbnail.dart';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:chess_srs/src/constants.dart';
-import 'package:chess_srs/src/widgets/board_thumbnail.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test_provider_scope.dart';
