@@ -8,8 +8,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const channel = MethodChannel('mobile.lichess.org/system');
-  final messenger =
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
   tearDown(() {
     messenger.setMockMethodCallHandler(channel, null);
@@ -25,16 +24,13 @@ void main() {
       expect(await System.instance.getTotalRam(), 8192);
     });
 
-    test(
-      'returns null when the platform channel throws a PlatformException',
-      () async {
-        messenger.setMockMethodCallHandler(channel, (call) async {
-          throw PlatformException(code: 'unavailable', message: 'nope');
-        });
+    test('returns null when the platform channel throws a PlatformException', () async {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        throw PlatformException(code: 'unavailable', message: 'nope');
+      });
 
-        expect(await System.instance.getTotalRam(), isNull);
-      },
-    );
+      expect(await System.instance.getTotalRam(), isNull);
+    });
 
     test('returns null when the platform channel is missing', () async {
       messenger.setMockMethodCallHandler(channel, (call) async {
