@@ -1,4 +1,3 @@
-import 'package:chess_srs/src/constants.dart';
 import 'package:chess_srs/src/widgets/board_preview.dart';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
