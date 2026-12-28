@@ -9,12 +9,18 @@ import '../../test_provider_scope.dart';
 
 final _mutation = Mutation<void>();
 
-Future<void> pump(WidgetTester tester, {required Future<void> Function(MutationTransaction) cb}) async {
+Future<void> pump(
+  WidgetTester tester, {
+  required Future<void> Function(MutationTransaction) cb,
+}) async {
   final app = await makeTestProviderScopeApp(
     tester,
     home: Consumer(
       builder: (context, ref, _) {
-        ref.listen(_mutation, (_, next) => showSignInErrorSnackBar(context, next));
+        ref.listen(
+          _mutation,
+          (_, next) => showSignInErrorSnackBar(context, next),
+        );
         return ElevatedButton(
           onPressed: () {
             _mutation.run(ref, cb).ignore();
@@ -29,7 +35,9 @@ Future<void> pump(WidgetTester tester, {required Future<void> Function(MutationT
 
 void main() {
   group('showSignInErrorSnackBar', () {
-    testWidgets('shows an error snackbar for a sign-in failure', (tester) async {
+    testWidgets('shows an error snackbar for a sign-in failure', (
+      tester,
+    ) async {
       await pump(tester, cb: (_) async => throw Exception('oauth failed'));
 
       await tester.tap(find.text('Run'));
@@ -40,8 +48,13 @@ void main() {
       expect(find.text('Something went wrong.'), findsOneWidget);
     });
 
-    testWidgets('does not show a snackbar when sign-in is cancelled', (tester) async {
-      await pump(tester, cb: (_) async => throw const SignInCancelledException());
+    testWidgets('does not show a snackbar when sign-in is cancelled', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        cb: (_) async => throw const SignInCancelledException(),
+      );
 
       await tester.tap(find.text('Run'));
       await tester.pump();
