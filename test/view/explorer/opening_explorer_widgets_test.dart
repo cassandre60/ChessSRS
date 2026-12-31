@@ -1,107 +1,86 @@
-import 'dart:convert';
-
-import 'package:chess_srs/src/constants.dart';
-import 'package:chess_srs/src/design/design.dart';
-import 'package:chess_srs/src/model/account/account_preferences.dart';
-import 'package:chess_srs/src/model/auth/auth_controller.dart';
 import 'package:chess_srs/src/model/common/chess.dart';
-import 'package:chess_srs/src/model/common/id.dart';
 import 'package:chess_srs/src/model/explorer/opening_explorer.dart';
-import 'package:chess_srs/src/model/explorer/opening_explorer_preferences.dart';
-import 'package:chess_srs/src/model/settings/preferences_storage.dart';
-import 'package:chess_srs/src/model/user/user.dart';
-import 'package:chess_srs/src/network/http.dart';
-import 'package:chess_srs/src/view/explorer/explorer_view.dart';
-import 'package:chess_srs/src/view/explorer/opening_explorer_view.dart';
 import 'package:chess_srs/src/view/explorer/opening_explorer_widgets.dart';
-import 'package:chess_srs/src/view/explorer/tablebase_view.dart';
-import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter_test/flutter_test';
-import 'package:http/testing.dart';
 
-import '../../network/fake_http_client_factory.dart';
-import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
 void main() {
-  final user = LightUser(id: UserId.fromUserName('John'), name: 'John');
-  final authUser = AuthUser(user: user, token: 'test-token');
-
-  final mockClient = MockClient((request) {
-    if (request.url.host == kLichessOpeningExplorerHost) {
-      if (request.url.path == '/masters') {
-        return mockResponse(mastersOpeningExplorerResponse, 200);
-      }
-    }
-    if (request.url.host == kLichessTablebaseHost) {
-      if (request.url.path == '/standard') {
-        return mockResponse(tablebaseResponse, 200);
-      }
-    }
-    return mockResponse('', 404);
-  });
-
-  testWidgets('OpeningNameHeader renders opening name', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      testProviderScope(
-        child: Scaffold(
+  group('OpeningNameHeader', () {
+    testWidgets('renders the eco and name', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const Scaffold(
           body: OpeningNameHeader(
-            opening: const Opening(name: 'Sicilian Defense', eco: 'B55'),
+            opening: LightOpening(eco: 'B55', name: 'Sicilian Defense'),
           ),
         ),
-      ),
-    );
+      );
+      await tester.pumpWidget(app);
 
-    expect(find.text('Sicilian Definition'), findsNothing);
-    expect(find.text('Sicilian Defense'), findsOneWidget);
-  });
+      expect(find.text('B55 Sicilian Defense'), findsOneWidget);
+    });
 
-  testWidgets('OpeningNameHeader no link for start position', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      testProviderScope(
-        child: Scaffold(
+    testWidgets('shows no link icon for the start position', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const Scaffold(
           body: OpeningNameHeader(
-            opening: const Opening(name: 'Start Position', eco: ''),
+            opening: LightOpening(eco: '', name: 'Starting position'),
           ),
         ),
-      ),
-    );
+      );
+      await tester.pumpWidget(app);
 
-    expect(find.byIcon(Icons.open_in_browser_outlined), findsNothing);
+      expect(find.byIcon(Icons.open_in_browser_outlined), findsNothing);
+    });
   });
 
-  testWidgets('ExplorerMessage displays message', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      testProviderScope(child: Scaffold(body: const ExplorerMessage('No openings found'))),
-    );
+  group('ExplorerMessage', () {
+    testWidgets('displays the message', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const Scaffold(body: ExplorerMessage('No openings found')),
+      );
+      await tester.pumpWidget(app);
 
-    expect(find.text('No openings found'), findsOneWidget);
+      expect(find.text('No openings found'), findsOneWidget);
+    });
   });
 
-  testWidgets('OpeningExplorerMoveTable renders with moves', (WidgetTester tester) async {
-    final moves = <OpeningMove>[OpeningMove(move: 'e2e4', san: 'e4', flags: OpeningMoveFlags.none)];
-
-    await tester.pumpWidget(
-      testProviderScope(
-        child: Scaffold(
-          body: OpeningExplorerMoveTable(moves: moves, whiteWins: 10, draws: 5, blackWins: 8),
+  group('OpeningExplorerMoveTable', () {
+    testWidgets('renders the moves', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: Scaffold(
+          body: OpeningExplorerMoveTable(
+            moves: IList(const [
+              OpeningMove(uci: 'g1f3', san: 'Nf3', white: 50, draws: 10, black: 40),
+            ]),
+            whiteWins: 50,
+            draws: 10,
+            blackWins: 40,
+          ),
         ),
-      ),
-    );
+      );
+      await tester.pumpWidget(app);
 
-    expect(true, isTrue);
+      expect(find.text('Nf3'), findsOneWidget);
+    });
   });
 
-  testWidgets('IndexingIndicator renders without error', (WidgetTester tester) async {
-    await tester.pumpWidget(testProviderScope(child: Scaffold(body: const IndexingIndicator())));
+  group('IndexingIndicator', () {
+    testWidgets('renders without error', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const Scaffold(body: IndexingIndicator()),
+      );
+      await tester.pumpWidget(app);
+      await tester.pump();
 
-    expect(true, isTrue);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    });
   });
 }
