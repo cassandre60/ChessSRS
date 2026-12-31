@@ -48,9 +48,7 @@ void main() {
     return mockResponse('', 404);
   });
 
-  testWidgets('OpeningNameHeader renders opening name', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('OpeningNameHeader renders opening name', (WidgetTester tester) async {
     await tester.pumpWidget(
       testProviderScope(
         child: Scaffold(
@@ -65,9 +63,7 @@ void main() {
     expect(find.text('Sicilian Defense'), findsOneWidget);
   });
 
-  testWidgets('OpeningNameHeader no link for start position', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('OpeningNameHeader no link for start position', (WidgetTester tester) async {
     await tester.pumpWidget(
       testProviderScope(
         child: Scaffold(
@@ -83,30 +79,19 @@ void main() {
 
   testWidgets('ExplorerMessage displays message', (WidgetTester tester) async {
     await tester.pumpWidget(
-      testProviderScope(
-        child: Scaffold(body: const ExplorerMessage('No openings found')),
-      ),
+      testProviderScope(child: Scaffold(body: const ExplorerMessage('No openings found'))),
     );
 
     expect(find.text('No openings found'), findsOneWidget);
   });
 
-  testWidgets('OpeningExplorerMoveTable renders with moves', (
-    WidgetTester tester,
-  ) async {
-    final moves = <OpeningMove>[
-      OpeningMove(move: 'e2e4', san: 'e4', flags: OpeningMoveFlags.none),
-    ];
+  testWidgets('OpeningExplorerMoveTable renders with moves', (WidgetTester tester) async {
+    final moves = <OpeningMove>[OpeningMove(move: 'e2e4', san: 'e4', flags: OpeningMoveFlags.none)];
 
     await tester.pumpWidget(
       testProviderScope(
         child: Scaffold(
-          body: OpeningExplorerMoveTable(
-            moves: moves,
-            whiteWins: 10,
-            draws: 5,
-            blackWins: 8,
-          ),
+          body: OpeningExplorerMoveTable(moves: moves, whiteWins: 10, draws: 5, blackWins: 8),
         ),
       ),
     );
@@ -114,12 +99,8 @@ void main() {
     expect(true, isTrue);
   });
 
-  testWidgets('IndexingIndicator renders without error', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      testProviderScope(child: Scaffold(body: const IndexingIndicator())),
-    );
+  testWidgets('IndexingIndicator renders without error', (WidgetTester tester) async {
+    await tester.pumpWidget(testProviderScope(child: Scaffold(body: const IndexingIndicator())));
 
     expect(true, isTrue);
   });
