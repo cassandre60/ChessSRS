@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "test-gap",
+  "base_ref": "origin/main",
+  "base_sha": "d3b015baaf44bac5ed2e822042a911afe9d1bece",
+  "head_sha": "2d749bb1810b42f738f8af2589f17f6d34ad923c",
+  "target": "lib/src/view/settings/engine_settings_screen.dart",
+  "test_file": "test/view/settings/engine_settings_screen_test.dart",
+  "test_cmd": "fvm flutter test test/view/settings/engine_settings_screen_test.dart --concurrency=1",
+  "runs": {
+    "green": {
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 10.816,
+      "summary": "00:02 +4: All tests passed!",
+      "argv": [
+        "fvm",
+        "flutter",
+        "test",
+        "test/view/settings/engine_settings_screen_test.dart",
+        "--concurrency=1"
+      ]
+    },
+    "pass_to_pass": {
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.0,
+      "summary": "clean"
+    }
+  },
+  "verdict": "covered"
+}
