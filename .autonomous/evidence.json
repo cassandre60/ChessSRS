@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "test-gap",
+  "base_ref": "origin/main",
+  "base_sha": "b9b94bb31d10f4b8075062baac3914e0f6e965c2",
+  "head_sha": "b62c44857a73aa99ef6ea6c9c33d3b74a9012577",
+  "target": "lib/src/view/account/edit_profile_screen.dart",
+  "test_file": "test/view/account/edit_profile_screen_test.dart",
+  "test_cmd": "fvm flutter test test/view/account/edit_profile_screen_test.dart --concurrency=1",
+  "runs": {
+    "green": {
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 11.575,
+      "summary": "00:03 +5: All tests passed!",
+      "argv": [
+        "fvm",
+        "flutter",
+        "test",
+        "test/view/account/edit_profile_screen_test.dart",
+        "--concurrency=1"
+      ]
+    },
+    "pass_to_pass": {
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 0.0,
+      "summary": "clean"
+    }
+  },
+  "verdict": "covered"
+}
