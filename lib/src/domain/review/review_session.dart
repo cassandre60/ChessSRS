@@ -98,7 +98,7 @@ class ReviewSession {
         coordinator ??
         GraphAwareReviewCoordinator(
           scheduler: scheduler,
-          repo: _SessionReviewStateRepository(this),
+          repo: _ReviewStateRepository(this),
           // The session's clock decides which day an instant falls on, so the
           // store's UTC instants and the clock's local time are compared in
           // one frame (INV-028).
@@ -1786,8 +1786,10 @@ class ReviewSession {
   }
 }
 
-class _SessionReviewStateRepository implements ReviewStateRepository {
-  _SessionReviewStateRepository(this._session);
+// Minimal review state repository used by [GraphAwareReviewCoordinator].
+class _ReviewStateRepository implements ReviewStateRepository {
+  _ReviewStateRepository(ReviewSession session) : _session = session;
+
   final ReviewSession _session;
 
   @override
