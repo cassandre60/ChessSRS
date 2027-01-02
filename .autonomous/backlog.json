@@ -1,0 +1,2467 @@
+{
+  "$schema": "autonomous/backlog/v3",
+  "updated_at": "2026-12-31T07:52:46.887214+00:00",
+  "head_sha": "02ddcc5808c4e04dd9333ebfb00b0dd9abe240fc",
+  "items": [
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for review_controller.dart",
+      "target_paths": [
+        "lib/src/review/review_controller.dart"
+      ],
+      "evidence": "2219 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:01cf137ed27ab98ea2f87635",
+      "id": "REF-001"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for review_session.dart",
+      "target_paths": [
+        "lib/src/domain/review/review_session.dart"
+      ],
+      "evidence": "1851 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:98fdc1d562afac6e93ff9c4b",
+      "id": "REF-002"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for review_screen.dart",
+      "target_paths": [
+        "lib/src/view/review/review_screen.dart"
+      ],
+      "evidence": "1678 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:c1ccacab347bae86451bcd68",
+      "id": "REF-003"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for sqlite_study_repository.dart",
+      "target_paths": [
+        "lib/src/persistence/sqlite_study_repository.dart"
+      ],
+      "evidence": "1551 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:b4129ed0872c05b9aa0bb8f8",
+      "id": "REF-004"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for pgn.dart",
+      "target_paths": [
+        "lib/src/widgets/pgn.dart"
+      ],
+      "evidence": "1515 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:dbaf30d8f75c31e799ca8d6d",
+      "id": "REF-005"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for review_scope_drawer.dart",
+      "target_paths": [
+        "lib/src/view/review/review_scope_drawer.dart"
+      ],
+      "evidence": "1366 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:0a894f889fd43281519f8499",
+      "id": "REF-006"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for offline_computer_game_screen.dart",
+      "target_paths": [
+        "lib/src/view/offline_computer/offline_computer_game_screen.dart"
+      ],
+      "evidence": "1305 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:3fb29e912395f1bb68f11bd9",
+      "id": "REF-007"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for review_service.dart",
+      "target_paths": [
+        "lib/src/review/review_service.dart"
+      ],
+      "evidence": "1220 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:6e3c481f64a4a35c7372cd86",
+      "id": "REF-008"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for socket.dart",
+      "target_paths": [
+        "lib/src/network/socket.dart"
+      ],
+      "evidence": "1158 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:05f3b12b92f62c64f0f3a5f1",
+      "id": "REF-009"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for offline_computer_game_controller.dart",
+      "target_paths": [
+        "lib/src/model/offline_computer/offline_computer_game_controller.dart"
+      ],
+      "evidence": "1148 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:0b3589138ecdc009a393d05d",
+      "id": "REF-010"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for primitives.dart",
+      "target_paths": [
+        "lib/src/design/primitives.dart"
+      ],
+      "evidence": "1038 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:e315f1b2763a303094ffbc04",
+      "id": "REF-011"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P2",
+      "title": "Stream M ratchet refactor for study_controller.dart",
+      "target_paths": [
+        "lib/src/model/study/study_controller.dart"
+      ],
+      "evidence": "1007 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:c9cd47c3f5a7652fb7d6119f",
+      "id": "REF-012"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for offline_computer_game_controller",
+      "target_paths": [
+        "lib/src/model/offline_computer/offline_computer_game_controller.dart"
+      ],
+      "evidence": "1148 lines, expected test: test/model/offline_computer/offline_computer_game_controller_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:dcf9e9a718be4db34ab45049",
+      "id": "TEST-001"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for analysis_controller",
+      "target_paths": [
+        "lib/src/model/analysis/analysis_controller.dart"
+      ],
+      "evidence": "934 lines, expected test: test/model/analysis/analysis_controller_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:fc4ed3672e121dc92d3a5f10",
+      "id": "TEST-002"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for edit_profile_screen",
+      "target_paths": [
+        "lib/src/view/account/edit_profile_screen.dart"
+      ],
+      "evidence": "664 lines, expected test: test/view/account/edit_profile_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:cf41cee5d1aa708b207337cc",
+      "id": "TEST-003"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for board_settings_screen",
+      "target_paths": [
+        "lib/src/view/settings/board_settings_screen.dart"
+      ],
+      "evidence": "552 lines, expected test: test/view/settings/board_settings_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:62184091636c4d081d296e3f",
+      "id": "TEST-004"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for game_history_screen",
+      "target_paths": [
+        "lib/src/view/user/game_history_screen.dart"
+      ],
+      "evidence": "461 lines, expected test: test/view/user/game_history_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:8f1d3414ffaa0296029a7f6e",
+      "id": "TEST-005"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for engine_transport",
+      "target_paths": [
+        "lib/src/model/engine/engine_transport.dart"
+      ],
+      "evidence": "421 lines, expected test: test/model/engine/engine_transport_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:331bc095bb3817d2d59f444f",
+      "id": "TEST-006"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for study_bottom_bar",
+      "target_paths": [
+        "lib/src/view/study/study_bottom_bar.dart"
+      ],
+      "evidence": "411 lines, expected test: test/view/study/study_bottom_bar_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:0b9f3e6ea616f42a6b002e11",
+      "id": "TEST-007"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for emoji_picker",
+      "target_paths": [
+        "lib/src/widgets/emoji_picker/emoji_picker.dart"
+      ],
+      "evidence": "406 lines, expected test: test/widgets/emoji_picker/emoji_picker_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:dbca51d9e6d0391ec1e51ae8",
+      "id": "TEST-008"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for account_menu",
+      "target_paths": [
+        "lib/src/view/account/account_menu.dart"
+      ],
+      "evidence": "376 lines, expected test: test/view/account/account_menu_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:e734d0015d3e800f4b1e077f",
+      "id": "TEST-009"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for tablebase_view",
+      "target_paths": [
+        "lib/src/view/explorer/tablebase_view.dart"
+      ],
+      "evidence": "353 lines, expected test: test/view/explorer/tablebase_view_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:7185bc9b5dc2e8c7f8ddd1f6",
+      "id": "TEST-010"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for srs_sheet",
+      "target_paths": [
+        "lib/src/design/srs_sheet.dart"
+      ],
+      "evidence": "338 lines, expected test: test/design/srs_sheet_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:619dabc202d132bf698efcbf",
+      "id": "TEST-011"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for engine_settings_screen",
+      "target_paths": [
+        "lib/src/view/settings/engine_settings_screen.dart"
+      ],
+      "evidence": "336 lines, expected test: test/view/settings/engine_settings_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:a53cc6480acbf6fc2b129029",
+      "id": "TEST-012"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for analysis_board",
+      "target_paths": [
+        "lib/src/view/analysis/analysis_board.dart"
+      ],
+      "evidence": "290 lines, expected test: test/view/analysis/analysis_board_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:73f3dd5627879d4410d2ddb8",
+      "id": "TEST-013"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for game_summary_table",
+      "target_paths": [
+        "lib/src/widgets/game_summary_table.dart"
+      ],
+      "evidence": "289 lines, expected test: test/widgets/game_summary_table_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:e5d44c64876edc00cead32de",
+      "id": "TEST-014"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for game_list_detail_tile",
+      "target_paths": [
+        "lib/src/view/game/game_list_detail_tile.dart"
+      ],
+      "evidence": "283 lines, expected test: test/view/game/game_list_detail_tile_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:1719096dd262d3f6d78d3055",
+      "id": "TEST-015"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for top_bar",
+      "target_paths": [
+        "lib/src/design/top_bar.dart"
+      ],
+      "evidence": "273 lines, expected test: test/design/top_bar_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:178813b09489c27b0b23c2cd",
+      "id": "TEST-016"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for board",
+      "target_paths": [
+        "lib/src/widgets/board.dart"
+      ],
+      "evidence": "212 lines, expected test: test/widgets/board_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:75afa72700d10c9116664268",
+      "id": "TEST-018"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for opening_explorer_settings",
+      "target_paths": [
+        "lib/src/view/explorer/opening_explorer_settings.dart"
+      ],
+      "evidence": "201 lines, expected test: test/view/explorer/opening_explorer_settings_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:2e691a49fef4d0c1c4400ce7",
+      "id": "TEST-019"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for study_repository",
+      "target_paths": [
+        "lib/src/persistence/study_repository.dart"
+      ],
+      "evidence": "188 lines, expected test: test/persistence/study_repository_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:f8b0cf6cc9d07fdc25d46e94",
+      "id": "TEST-020"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for game_bookmarks_screen",
+      "target_paths": [
+        "lib/src/view/account/game_bookmarks_screen.dart"
+      ],
+      "evidence": "184 lines, expected test: test/view/account/game_bookmarks_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:d6876b40da1c243660af6e4f",
+      "id": "TEST-021"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for analysis_options",
+      "target_paths": [
+        "lib/src/view/analysis/analysis_options.dart"
+      ],
+      "evidence": "181 lines, expected test: test/view/analysis/analysis_options_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:b5d44d2b994a841393ad7aef",
+      "id": "TEST-022"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for engine_lines",
+      "target_paths": [
+        "lib/src/view/engine/engine_lines.dart"
+      ],
+      "evidence": "181 lines, expected test: test/view/engine/engine_lines_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:f2a8e319ce708fcd9a698f8b",
+      "id": "TEST-023"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for profile_screen",
+      "target_paths": [
+        "lib/src/view/account/profile_screen.dart"
+      ],
+      "evidence": "175 lines, expected test: test/view/account/profile_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:d1f112b25babf8daa177aa79",
+      "id": "TEST-024"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for user_profile",
+      "target_paths": [
+        "lib/src/view/user/user_profile.dart"
+      ],
+      "evidence": "175 lines, expected test: test/view/user/user_profile_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:52ca11b0c5af53fc778a61f5",
+      "id": "TEST-025"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for analysis_settings_screen",
+      "target_paths": [
+        "lib/src/view/analysis/analysis_settings_screen.dart"
+      ],
+      "evidence": "173 lines, expected test: test/view/analysis/analysis_settings_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:a428160124918af134685e1c",
+      "id": "TEST-026"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for pgn_games_list_screen",
+      "target_paths": [
+        "lib/src/view/analysis/pgn_games_list_screen.dart"
+      ],
+      "evidence": "172 lines, expected test: test/view/analysis/pgn_games_list_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:244bee6cd5a2bd9d5874037a",
+      "id": "TEST-027"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for server_analysis",
+      "target_paths": [
+        "lib/src/view/analysis/server_analysis.dart"
+      ],
+      "evidence": "170 lines, expected test: test/view/analysis/server_analysis_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:75ba5d178c787b9dd7760c61",
+      "id": "TEST-028"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for opening_explorer_mixin",
+      "target_paths": [
+        "lib/src/model/analysis/opening_explorer_mixin.dart"
+      ],
+      "evidence": "147 lines, expected test: test/model/analysis/opening_explorer_mixin_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:e7ac915216b1d6b6c56c445e",
+      "id": "TEST-029"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for study_gamebook",
+      "target_paths": [
+        "lib/src/view/study/study_gamebook.dart"
+      ],
+      "evidence": "135 lines, expected test: test/view/study/study_gamebook_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:2ca19dc2776431024ffe2b26",
+      "id": "TEST-030"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for piece_set_screen",
+      "target_paths": [
+        "lib/src/view/settings/piece_set_screen.dart"
+      ],
+      "evidence": "132 lines, expected test: test/view/settings/piece_set_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:5e4def9cabdbeec1fa5be655",
+      "id": "TEST-031"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for init",
+      "target_paths": [
+        "lib/src/init.dart"
+      ],
+      "evidence": "120 lines, expected test: test/init_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:0518a0333a26820524482dd0",
+      "id": "TEST-032"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for study_settings",
+      "target_paths": [
+        "lib/src/view/study/study_settings.dart"
+      ],
+      "evidence": "116 lines, expected test: test/view/study/study_settings_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:2e099d265407fd0b3de01278",
+      "id": "TEST-033"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for binding",
+      "target_paths": [
+        "lib/src/binding.dart"
+      ],
+      "evidence": "115 lines, expected test: test/binding_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:004c498a182bc45589486055",
+      "id": "TEST-034"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for preloaded_data",
+      "target_paths": [
+        "lib/src/model/common/preloaded_data.dart"
+      ],
+      "evidence": "99 lines, expected test: test/model/common/preloaded_data_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:f08c4119b20821d516af677d",
+      "id": "TEST-035"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for immersive_mode",
+      "target_paths": [
+        "lib/src/utils/immersive_mode.dart"
+      ],
+      "evidence": "99 lines, expected test: test/utils/immersive_mode_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:8168c9780d6b37ce8da602e9",
+      "id": "TEST-036"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for board_choice_screen",
+      "target_paths": [
+        "lib/src/view/settings/board_choice_screen.dart"
+      ],
+      "evidence": "80 lines, expected test: test/view/settings/board_choice_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:30e5f4371407c9ac2aca6237",
+      "id": "TEST-037"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for sound_settings_screen",
+      "target_paths": [
+        "lib/src/view/settings/sound_settings_screen.dart"
+      ],
+      "evidence": "80 lines, expected test: test/view/settings/sound_settings_screen_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:5b00fbd36b0092b931ca6a9f",
+      "id": "TEST-038"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for non_linear_slider",
+      "target_paths": [
+        "lib/src/widgets/non_linear_slider.dart"
+      ],
+      "evidence": "74 lines, expected test: test/widgets/non_linear_slider_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:76a7e07c96c84d9bdf1f6896",
+      "id": "TEST-039"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for game_analysis_board",
+      "target_paths": [
+        "lib/src/view/analysis/game_analysis_board.dart"
+      ],
+      "evidence": "70 lines, expected test: test/view/analysis/game_analysis_board_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:be6f94bb648ea786f5e5b247",
+      "id": "TEST-040"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for shared_pgn_service",
+      "target_paths": [
+        "lib/src/shared_pgn_service.dart"
+      ],
+      "evidence": "69 lines, expected test: test/shared_pgn_service_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:acf0866559401a5fdd26d13b",
+      "id": "TEST-041"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for study_tree_view",
+      "target_paths": [
+        "lib/src/view/study/study_tree_view.dart"
+      ],
+      "evidence": "68 lines, expected test: test/view/study/study_tree_view_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:1799d85df384dc66ee7538c7",
+      "id": "TEST-042"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for tree_view",
+      "target_paths": [
+        "lib/src/view/analysis/tree_view.dart"
+      ],
+      "evidence": "65 lines, expected test: test/view/analysis/tree_view_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:28900d8f0223514b3546493e",
+      "id": "TEST-043"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for quick_actions",
+      "target_paths": [
+        "lib/src/quick_actions.dart"
+      ],
+      "evidence": "52 lines, expected test: test/quick_actions_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:a65667f0219978f614acbe66",
+      "id": "TEST-044"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for localizations",
+      "target_paths": [
+        "lib/src/localizations.dart"
+      ],
+      "evidence": "51 lines, expected test: test/localizations_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:cc495d5da5e813bc51ca78d3",
+      "id": "TEST-045"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for rating_pref_aware",
+      "target_paths": [
+        "lib/src/view/account/rating_pref_aware.dart"
+      ],
+      "evidence": "36 lines, expected test: test/view/account/rating_pref_aware_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:8ce060991f5581cae63c78c6",
+      "id": "TEST-046"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for domain",
+      "target_paths": [
+        "lib/src/domain/domain.dart"
+      ],
+      "evidence": "33 lines, expected test: test/domain/domain_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:9de810ac8164565907465c5d",
+      "id": "TEST-047"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for design",
+      "target_paths": [
+        "lib/src/design/design.dart"
+      ],
+      "evidence": "22 lines, expected test: test/design/design_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:c5fbeba35d87ca5fd69e1fe4",
+      "id": "TEST-048"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for secure_storage",
+      "target_paths": [
+        "lib/src/db/secure_storage.dart"
+      ],
+      "evidence": "10 lines, expected test: test/db/secure_storage_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:c0f6cef51051797c9f8a99ab",
+      "id": "TEST-049"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for persistence",
+      "target_paths": [
+        "lib/src/persistence/persistence.dart"
+      ],
+      "evidence": "9 lines, expected test: test/persistence/persistence_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:dd58dda855ff1715e428669b",
+      "id": "TEST-050"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for common_analysis_prefs",
+      "target_paths": [
+        "lib/src/model/analysis/common_analysis_prefs.dart"
+      ],
+      "evidence": "8 lines, expected test: test/model/analysis/common_analysis_prefs_test.dart",
+      "status": "ready",
+      "tier": "T2",
+      "fingerprint": "sha256:5b7611f90871844fdd10b963",
+      "id": "TEST-051"
+    },
+    {
+      "track": "test",
+      "stream": "A",
+      "rule_id": "test.no-companion",
+      "priority": "P2",
+      "title": "Create unit tests for opening_explorer_view",
+      "target_paths": [
+        "lib/src/view/explorer/opening_explorer_view.dart"
+      ],
+      "evidence": "219 lines, expected test: test/view/explorer/opening_explorer_view_test.dart",
+      "status": "claimed",
+      "tier": "T2",
+      "fingerprint": "sha256:249e3ea6d272ba5a6cfc22e5",
+      "id": "TEST-017"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for chess960.dart",
+      "target_paths": [
+        "lib/src/model/common/chess960.dart"
+      ],
+      "evidence": "983 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:e92d4ef1aa15302f63d0fe34",
+      "id": "REF-013"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for http.dart",
+      "target_paths": [
+        "lib/src/network/http.dart"
+      ],
+      "evidence": "966 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:96b132048c7fba407660a740",
+      "id": "REF-014"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for perf_stats_screen.dart",
+      "target_paths": [
+        "lib/src/view/user/perf_stats_screen.dart"
+      ],
+      "evidence": "954 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:3b2a725c4aa9b40345f9fd26",
+      "id": "REF-015"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for srs_settings_screen.dart",
+      "target_paths": [
+        "lib/src/view/settings/srs_settings_screen.dart"
+      ],
+      "evidence": "942 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:f3a32925d9f1cde6f8494e41",
+      "id": "REF-016"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for analysis_controller.dart",
+      "target_paths": [
+        "lib/src/model/analysis/analysis_controller.dart"
+      ],
+      "evidence": "934 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:801c0774009efaf597eccb3a",
+      "id": "REF-017"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for board_editor_screen.dart",
+      "target_paths": [
+        "lib/src/view/board_editor/board_editor_screen.dart"
+      ],
+      "evidence": "857 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:d8727c46e29e14d208b0c130",
+      "id": "REF-018"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for position_evaluator.dart",
+      "target_paths": [
+        "lib/src/model/engine/position_evaluator.dart"
+      ],
+      "evidence": "850 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:62dbdaf4b011fdb39e58c218",
+      "id": "REF-019"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for pgn_importer.dart",
+      "target_paths": [
+        "lib/src/import/pgn_importer.dart"
+      ],
+      "evidence": "835 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:57ae160793cec718634febed",
+      "id": "REF-020"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for node.dart",
+      "target_paths": [
+        "lib/src/model/common/node.dart"
+      ],
+      "evidence": "821 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:9dc0509e10e920ecc7d718e2",
+      "id": "REF-021"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for analysis_screen.dart",
+      "target_paths": [
+        "lib/src/view/analysis/analysis_screen.dart"
+      ],
+      "evidence": "812 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:1e01734c0bfdfbdad2496efe",
+      "id": "REF-022"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for database.dart",
+      "target_paths": [
+        "lib/src/db/database.dart"
+      ],
+      "evidence": "748 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:76076dffe936613ec20c3fdc",
+      "id": "REF-023"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for repertoire_import_dialog.dart",
+      "target_paths": [
+        "lib/src/view/review/repertoire_import_dialog.dart"
+      ],
+      "evidence": "728 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:8df6c34cfc19ba960fd6edda",
+      "id": "REF-024"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for edit_profile_screen.dart",
+      "target_paths": [
+        "lib/src/view/account/edit_profile_screen.dart"
+      ],
+      "evidence": "664 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:91a9c112887ef6de4fd5fcb1",
+      "id": "REF-025"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for game_layout.dart",
+      "target_paths": [
+        "lib/src/widgets/game_layout.dart"
+      ],
+      "evidence": "619 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:e754b006d51d08fc2bbecb6d",
+      "id": "REF-026"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for engine.dart",
+      "target_paths": [
+        "lib/src/model/engine/engine.dart"
+      ],
+      "evidence": "602 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:9bb86ce4d8e8125bb17f614e",
+      "id": "REF-027"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for study_screen.dart",
+      "target_paths": [
+        "lib/src/view/study/study_screen.dart"
+      ],
+      "evidence": "599 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:cfb69d08ecc05db12e55461d",
+      "id": "REF-028"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for account_pref_types.dart",
+      "target_paths": [
+        "lib/src/model/account/account_pref_types.dart"
+      ],
+      "evidence": "596 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:2be102a7ea79a8662962e850",
+      "id": "REF-029"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for board_settings_screen.dart",
+      "target_paths": [
+        "lib/src/view/settings/board_settings_screen.dart"
+      ],
+      "evidence": "552 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:4f5cc9ed2285929831d3946a",
+      "id": "REF-030"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for analysis_layout.dart",
+      "target_paths": [
+        "lib/src/view/analysis/analysis_layout.dart"
+      ],
+      "evidence": "534 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:ff83053bbf136a355dc1d877",
+      "id": "REF-031"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for weights_service.dart",
+      "target_paths": [
+        "lib/src/model/engine/weights_service.dart"
+      ],
+      "evidence": "528 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:386f2c08e38a256c6dfcca5c",
+      "id": "REF-032"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for game.dart",
+      "target_paths": [
+        "lib/src/model/game/game.dart"
+      ],
+      "evidence": "518 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:1c1af38debf088a5494a4c0c",
+      "id": "REF-033"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for user.dart",
+      "target_paths": [
+        "lib/src/model/user/user.dart"
+      ],
+      "evidence": "510 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:d21d9a8ca32da52e2355cc33",
+      "id": "REF-034"
+    },
+    {
+      "track": "refactor",
+      "stream": "M",
+      "rule_id": "refactor.high-complexity",
+      "priority": "P3",
+      "title": "Stream M ratchet refactor for app_log_settings_screen.dart",
+      "target_paths": [
+        "lib/src/view/settings/app_log_settings_screen.dart"
+      ],
+      "evidence": "506 lines exceeds threshold 500",
+      "status": "ready",
+      "tier": "T1",
+      "fingerprint": "sha256:d18eecfabfb992c3dc1b1ef0",
+      "id": "REF-035"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for app_links (^7.2.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency app_links: ^7.2.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-001"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for app_settings (^9.0.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency app_settings: ^9.0.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-002"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for async (^2.13.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency async: ^2.13.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-003"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for auto_size_text (^3.0.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency auto_size_text: ^3.0.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-004"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for chessground (^10.3.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency chessground: ^10.3.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-005"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for clock (^1.1.2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency clock: ^1.1.2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-006"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for collection (^1.19.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency collection: ^1.19.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-007"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for connectivity_plus (^7.3.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency connectivity_plus: ^7.3.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-008"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for cronet_http (^1.9.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency cronet_http: ^1.9.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-009"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for crypto (^3.0.7)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency crypto: ^3.0.7 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-010"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for cupertino_http (^3.0.2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency cupertino_http: ^3.0.2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-011"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for cupertino_icons (^1.0.9)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency cupertino_icons: ^1.0.9 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-012"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for cupertino_ui (^1.1.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency cupertino_ui: ^1.1.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-013"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for dartchess (^0.14.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency dartchess: ^0.14.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-014"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for deep_pick (^1.1.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency deep_pick: ^1.1.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-015"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for device_info_plus (^13.2.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency device_info_plus: ^13.2.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-016"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for dynamic_system_colors (^1.9.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency dynamic_system_colors: ^1.9.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-017"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for fast_immutable_collections (^12.0.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency fast_immutable_collections: ^12.0.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-018"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for file_picker (^13.1.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency file_picker: ^13.1.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-019"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for fl_chart (^1.2.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency fl_chart: ^1.2.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-020"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sdk (flutter)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sdk: flutter declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-021"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_appauth (^12.0.2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_appauth: ^12.0.2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-022"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_displaymode (^0.7.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_displaymode: ^0.7.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-023"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_layout_grid (^2.0.8)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_layout_grid: ^2.0.8 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-024"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sdk (flutter)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sdk: flutter declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-025"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_markdown_plus (^1.0.12)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_markdown_plus: ^1.0.12 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-026"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_native_splash (^2.4.8)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_native_splash: ^2.4.8 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-027"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_riverpod (^3.4.2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_riverpod: ^3.4.2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-028"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_secure_storage (^11.2.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_secure_storage: ^11.2.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-029"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_slidable (^4.0.3)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_slidable: ^4.0.3 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-030"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_spinkit (^5.2.2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_spinkit: ^5.2.2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-031"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for flutter_svg (^2.0.17)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency flutter_svg: ^2.0.17 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-032"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for freezed_annotation (^3.1.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency freezed_annotation: ^3.1.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-033"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for http (^1.6.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency http: ^1.6.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-034"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for image_picker (^1.2.3)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency image_picker: ^1.2.3 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-035"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for intl (^0.20.3)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency intl: ^0.20.3 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-036"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for json_annotation (^4.12.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency json_annotation: ^4.12.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-037"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for l10n_esperanto (^3.0.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency l10n_esperanto: ^3.0.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-038"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for url (https://github.com/lichess-org/dart-lc0.git)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency url: https://github.com/lichess-org/dart-lc0.git declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-039"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for ref (04284fa88176930a0e2ffd475979fa289710169e)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency ref: 04284fa88176930a0e2ffd475979fa289710169e declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-040"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for logging (^1.3.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency logging: ^1.3.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-041"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for material_color_utilities (^0.13.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency material_color_utilities: ^0.13.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-042"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for material_symbols_icons (^4.2960.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency material_symbols_icons: ^4.2960.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-043"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for material_ui (^1.0.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency material_ui: ^1.0.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-044"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for meta (^1.19.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency meta: ^1.19.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-045"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for url (https://github.com/lichess-org/dart-multistockfish.git)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency url: https://github.com/lichess-org/dart-multistockfish.git declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-046"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for ref (896c3884921ae1d775fcd3088ddcd1559fb87308)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency ref: 896c3884921ae1d775fcd3088ddcd1559fb87308 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-047"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for path (pkgs/multistockfish)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency path: pkgs/multistockfish declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-048"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for package_info_plus (^10.2.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency package_info_plus: ^10.2.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-049"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for path (^1.9.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency path: ^1.9.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-050"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for path_provider (^2.1.6)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency path_provider: ^2.1.6 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-051"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for popover (^0.4.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency popover: ^0.4.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-052"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for pub_semver (^2.2.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency pub_semver: ^2.2.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-053"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for qr_flutter (^4.1.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency qr_flutter: ^4.1.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-054"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for quick_actions (^1.1.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency quick_actions: ^1.1.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-055"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for result_extensions (^0.2.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency result_extensions: ^0.2.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-056"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for share_plus (^13.3.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency share_plus: ^13.3.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-057"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for shared_preferences (^2.5.5)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency shared_preferences: ^2.5.5 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-058"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for signal_strength_indicator (^0.5.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency signal_strength_indicator: ^0.5.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-059"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sound_effect (^0.2.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sound_effect: ^0.2.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-060"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sqflite (^2.4.3)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sqflite: ^2.4.3 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-061"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sqflite_common_ffi (^2.4.2+1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sqflite_common_ffi: ^2.4.2+1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-062"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for stream_transform (^2.1.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency stream_transform: ^2.1.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-063"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for url_launcher (^6.3.2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency url_launcher: ^6.3.2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-064"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for uuid (^4.5.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency uuid: ^4.5.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-065"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for visibility_detector (^0.4.0+2)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency visibility_detector: ^0.4.0+2 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-066"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for wakelock_plus (^1.7.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency wakelock_plus: ^1.7.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-067"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for web_socket_channel (^3.0.3)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency web_socket_channel: ^3.0.3 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-068"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for build_runner (^2.15.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency build_runner: ^2.15.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-069"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for fake_async (^1.3.3)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency fake_async: ^1.3.3 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-070"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sdk (flutter)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sdk: flutter declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-071"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for freezed (^4.0.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency freezed: ^4.0.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-072"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for sdk (flutter)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency sdk: flutter declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-073"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for json_serializable (^6.14.1)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency json_serializable: ^6.14.1 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-074"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for lint (^2.8.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency lint: ^2.8.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-075"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for mocktail (^1.0.5)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency mocktail: ^1.0.5 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-076"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for stream_channel (^2.1.4)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency stream_channel: ^2.1.4 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-077"
+    },
+    {
+      "track": "research",
+      "stream": "K",
+      "rule_id": "upstream.outdated-dependency",
+      "priority": "P3",
+      "title": "Evaluate upgrade and breaking changes for wakelock_plus_platform_interface (^1.6.0)",
+      "target_paths": [
+        "pubspec.yaml"
+      ],
+      "evidence": "Dependency wakelock_plus_platform_interface: ^1.6.0 declared in pubspec.yaml",
+      "status": "lead",
+      "tier": "T1",
+      "fingerprint": "sha256:5f95b5a9050b9858d597ca2e",
+      "id": "RES-078"
+    }
+  ]
+}

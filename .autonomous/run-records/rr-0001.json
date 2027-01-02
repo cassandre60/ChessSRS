@@ -1,0 +1,26 @@
+{
+  "artifacts": [
+    "evidence.json"
+  ],
+  "autonomy": "auto",
+  "blockers": [],
+  "chosen": "defect-repair/stream-E",
+  "environment": "laptop",
+  "exit_code": 0,
+  "harness": "autonomous-improvement",
+  "id": "rr-0001",
+  "model": "nemotron-3.5-lightning-free",
+  "outcome": "wake-complete",
+  "passes_run": [
+    "verify-gate"
+  ],
+  "questions_asked": 0,
+  "repo_slug": "ChessSRS",
+  "runner_up": "upstream/research",
+  "schema": "run-record/1",
+  "skill_ref": "8d1aa8d96ccd74a1",
+  "source": "stateless-wake",
+  "tokens": null,
+  "ts": "2026-12-31T07:30:42+00:00",
+  "wall_s": null
+}

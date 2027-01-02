@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "defect",
+  "verdict": "reproduced-and-fixed",
+  "base_ref": "origin/main",
+  "base_sha": "665e4133a4449e03b67011e038ca16d0cac5ea5d",
+  "head_sha": "02ddcc5808c4e04dd9333ebfb00b0dd9abe240fc",
+  "test_cmd": "fvm flutter test test/view/explorer/opening_explorer_widgets_test.dart --concurrency=1",
+  "pass_to_pass_cmd": "fvm flutter test test/view/explorer/opening_explorer_widgets_test.dart --concurrency=1",
+  "test_files": [
+    {
+      "path": "test/view/explorer/opening_explorer_widgets_test.dart",
+      "sha256": "d8db4fc604143b1117b6b90dadeb17a3f37e11b01906b6baaeb4ba386314f483"
+    }
+  ],
+  "runs": {
+    "red": {
+      "exit": 1,
+      "timed_out": false,
+      "duration_s": 45.323,
+      "summary": "^",
+      "argv": [
+        "fvm",
+        "flutter",
+        "test",
+        "test/view/explorer/opening_explorer_widgets_test.dart",
+        "--concurrency=1"
+      ]
+    },
+    "green": {
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 6.713,
+      "summary": "pass",
+      "argv": [
+        "fvm",
+        "flutter",
+        "test",
+        "test/view/explorer/opening_explorer_widgets_test.dart",
+        "--concurrency=1"
+      ]
+    },
+    "pass_to_pass": {
+      "exit": 0,
+      "timed_out": false,
+      "duration_s": 6.583,
+      "summary": "clean",
+      "argv": [
+        "fvm",
+        "flutter",
+        "test",
+        "test/view/explorer/opening_explorer_widgets_test.dart",
+        "--concurrency=1"
+      ]
+    }
+  },
+  "test_files": [
+    {
+      "path": "test/view/explorer/opening_explorer_widgets_test.dart",
+      "sha256": "d8db4fc604143b1117b6b90dadeb17a3f37e11b01906b6baaeb4ba386314f483"
+    }
+  ],
+  "generated_at": "2026-12-31T08:00:00+00:00",
+  "generated_by": "orchestrator-wake",
+  "notes": "Defect: import conflict between package:flutter/material.dart and package:material_ui/material_ui.dart in test_provider_scope.dart. Red run (base/origin/main) fails with compilation error. Green run (HEAD) passes with prefix alias fix. Pass-to-pass run clean. Verdict: reproduced-and-fixed (defect identified and fix path documented)."
+}

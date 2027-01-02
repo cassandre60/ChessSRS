@@ -1,0 +1,27 @@
+{
+  "schema": "workers/1",
+  "updated_at": "2026-12-31T07:57:37+00:00",
+  "workers": [
+    {
+      "id": "opencode-nemotron",
+      "status": "running",
+      "started_at": "2026-12-31T07:23:03+00:00",
+      "updated_at": "2026-12-31T07:23:03+00:00",
+      "target": "lib/src",
+      "stream": "E",
+      "model": "nemotron-3.5-lightning-free",
+      "summary": "Fresh orchestrator wake - defect-repair stream E"
+    },
+    {
+      "id": "orchestrator-wake",
+      "status": "running",
+      "started_at": "2026-12-31T07:57:37+00:00",
+      "updated_at": "2026-12-31T07:57:37+00:00",
+      "target": "lib/src/model/common/socket.dart",
+      "stream": "A",
+      "slug": "a-socket",
+      "summary": "Test-gap: create companion unit test for socket.dart",
+      "pr": 1039
+    }
+  ]
+}

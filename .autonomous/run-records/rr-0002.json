@@ -1,0 +1,22 @@
+{
+  "artifacts": [],
+  "autonomy": "auto",
+  "blockers": [],
+  "chosen": null,
+  "environment": "vm",
+  "exit_code": 0,
+  "harness": "wake-launcher",
+  "id": "rr-0002",
+  "model": "opencode/nemotron-3.5-lightning-free",
+  "outcome": "wake-complete",
+  "passes_run": [],
+  "questions_asked": 0,
+  "repo_slug": "ChessSRS",
+  "runner_up": null,
+  "schema": "run-record/1",
+  "skill_ref": "0695c8864b01c5c2",
+  "source": "stateless-wake",
+  "tokens": null,
+  "ts": "2026-12-31T07:31:58+00:00",
+  "wall_s": 2170.0
+}
